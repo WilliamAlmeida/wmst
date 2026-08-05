@@ -14,6 +14,7 @@ use App\Http\Controllers\Public\AgentShareLinkAccessController;
 use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\CompanyController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\LegalController;
 use App\Http\Controllers\Public\ProductsController;
 use App\Http\Controllers\Public\ServicesController;
 use App\Http\Controllers\Public\SitemapController;
@@ -61,6 +62,14 @@ Route::get('/contato', [CompanyController::class, 'contact'])
     ->defaults('locale', 'pt_BR')
     ->name('company.contact');
 
+Route::get('/politica-de-privacidade', [LegalController::class, 'privacy'])
+    ->defaults('locale', 'pt_BR')
+    ->name('legal.privacy');
+
+Route::get('/termos-de-uso', [LegalController::class, 'terms'])
+    ->defaults('locale', 'pt_BR')
+    ->name('legal.terms');
+
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::post('/trial-signups', [TrialSignupController::class, 'store'])
@@ -80,6 +89,8 @@ Route::prefix('{locale}')
         Route::get('/sobre', [CompanyController::class, 'about'])->name('localized.company.about');
         Route::get('/cases', [CompanyController::class, 'cases'])->name('localized.company.cases');
         Route::get('/contato', [CompanyController::class, 'contact'])->name('localized.company.contact');
+        Route::get('/politica-de-privacidade', [LegalController::class, 'privacy'])->name('localized.legal.privacy');
+        Route::get('/termos-de-uso', [LegalController::class, 'terms'])->name('localized.legal.terms');
         Route::post('/trial-signups', [TrialSignupController::class, 'store'])->name('localized.trial-signups.store');
     });
 

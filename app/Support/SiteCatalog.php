@@ -543,6 +543,292 @@ class SiteCatalog
     }
 
     /**
+     * Política de Privacidade (LGPD). Conteúdo versionado aqui para ficar
+     * disponível nos três locales sem depender de CMS.
+     *
+     * @return array{updatedAt: string, intro: string, sections: array<int, array{title: string, body: array<int, string>, items: array<int, string>}>}
+     */
+    public static function privacyPolicy(string $locale = 'pt_BR'): array
+    {
+        return [
+            'updatedAt' => self::pick($locale, [
+                'pt_BR' => '05/08/2026',
+                'es' => '05/08/2026',
+                'en' => '2026-08-05',
+            ]),
+            'intro' => self::pick($locale, [
+                'pt_BR' => 'Esta política explica como a WMST — W.M Soluções Tecnológicas coleta, usa, compartilha e protege dados pessoais em seu site, produtos e serviços, em conformidade com a Lei Geral de Proteção de Dados (Lei 13.709/2018).',
+                'es' => 'Esta política explica cómo WMST — W.M Soluções Tecnológicas recopila, usa, comparte y protege datos personales en su sitio, productos y servicios, conforme a la Ley General de Protección de Datos de Brasil (Ley 13.709/2018).',
+                'en' => 'This policy explains how WMST — W.M Soluções Tecnológicas collects, uses, shares and protects personal data across its website, products and services, in line with the Brazilian General Data Protection Law (Law 13.709/2018).',
+            ]),
+            'sections' => [
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '1. Controlador dos dados', 'es' => '1. Responsable de los datos', 'en' => '1. Data controller']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'A WMST — W.M Soluções Tecnológicas, sediada em Lorena/SP, Brasil, é a controladora dos dados pessoais tratados por meio deste site e das plataformas que desenvolve e opera. Contato do encarregado: contato@wmst.com.br.',
+                        'es' => 'WMST — W.M Soluções Tecnológicas, con sede en Lorena/SP, Brasil, es la responsable de los datos personales tratados a través de este sitio y de las plataformas que desarrolla y opera. Contacto del encargado: contato@wmst.com.br.',
+                        'en' => 'WMST — W.M Soluções Tecnológicas, based in Lorena/SP, Brazil, is the controller of the personal data processed through this website and the platforms it builds and operates. Data protection contact: contato@wmst.com.br.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '2. Dados coletados e finalidades', 'es' => '2. Datos recopilados y finalidades', 'en' => '2. Data we collect and why']),
+                    'body' => [],
+                    'items' => [
+                        self::pick($locale, [
+                            'pt_BR' => 'Identificação e contato (nome, e-mail, telefone, empresa): responder solicitações de orçamento, liberar testes, prestar suporte e enviar comunicações operacionais.',
+                            'es' => 'Identificación y contacto (nombre, e-mail, teléfono, empresa): responder solicitudes de presupuesto, habilitar pruebas, dar soporte y enviar comunicaciones operativas.',
+                            'en' => 'Identification and contact data (name, email, phone, company): answering quote requests, enabling trials, providing support and sending operational messages.',
+                        ]),
+                        self::pick($locale, [
+                            'pt_BR' => 'Dados de uso e navegação (endereço IP, páginas visitadas, origem do acesso, identificadores de dispositivo): segurança, prevenção a fraudes, métricas agregadas e melhoria do site.',
+                            'es' => 'Datos de uso y navegación (dirección IP, páginas visitadas, origen del acceso, identificadores de dispositivo): seguridad, prevención de fraudes, métricas agregadas y mejora del sitio.',
+                            'en' => 'Usage and browsing data (IP address, pages visited, referral source, device identifiers): security, fraud prevention, aggregate analytics and site improvement.',
+                        ]),
+                        self::pick($locale, [
+                            'pt_BR' => 'Conteúdo de conversas com nossos agentes de IA: executar o atendimento solicitado, registrar o histórico e aprimorar a qualidade das respostas.',
+                            'es' => 'Contenido de conversaciones con nuestros agentes de IA: ejecutar la atención solicitada, registrar el historial y mejorar la calidad de las respuestas.',
+                            'en' => 'Conversation content exchanged with our AI agents: delivering the requested service, keeping history and improving answer quality.',
+                        ]),
+                        self::pick($locale, [
+                            'pt_BR' => 'Dados tratados por conta de clientes: quando operamos plataformas contratadas por empresas, atuamos como operadores e tratamos os dados apenas conforme instruções do cliente controlador.',
+                            'es' => 'Datos tratados por cuenta de clientes: cuando operamos plataformas contratadas por empresas, actuamos como encargados y tratamos los datos solo según instrucciones del cliente responsable.',
+                            'en' => 'Data processed on behalf of customers: when we operate platforms contracted by companies, we act as processors and handle data solely under the controlling customer instructions.',
+                        ]),
+                    ],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '3. Bases legais', 'es' => '3. Bases legales', 'en' => '3. Legal bases']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'O tratamento se apoia na execução de contrato ou de procedimentos preliminares, no cumprimento de obrigação legal ou regulatória, no legítimo interesse (segurança e melhoria dos serviços) e, quando exigido, no consentimento — sempre revogável.',
+                        'es' => 'El tratamiento se basa en la ejecución de contrato o de trámites preliminares, en el cumplimiento de obligación legal o regulatoria, en el interés legítimo (seguridad y mejora de los servicios) y, cuando corresponda, en el consentimiento — siempre revocable.',
+                        'en' => 'Processing relies on contract performance or pre-contractual steps, compliance with legal or regulatory duties, legitimate interest (security and service improvement) and, where required, consent — which can always be withdrawn.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '4. Direitos do titular', 'es' => '4. Derechos del titular', 'en' => '4. Your rights']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamentos e revogação do consentimento. Respondemos em até 15 dias corridos pelo e-mail contato@wmst.com.br.',
+                        'es' => 'Puedes solicitar confirmación del tratamiento, acceso, corrección, anonimización, bloqueo o eliminación, portabilidad, información sobre compartición y revocación del consentimiento. Respondemos en hasta 15 días corridos al e-mail contato@wmst.com.br.',
+                        'en' => 'You may request confirmation of processing, access, correction, anonymisation, blocking or deletion, portability, information about sharing and withdrawal of consent. We reply within 15 calendar days at contato@wmst.com.br.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '5. Compartilhamento', 'es' => '5. Compartición de datos', 'en' => '5. Sharing']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Compartilhamos dados apenas com fornecedores que sustentam a operação (hospedagem em nuvem, envio de e-mail e mensagens, provedores de modelos de IA, analytics e meios de pagamento), sempre sob contrato e instruções da WMST, ou quando houver obrigação legal ou ordem de autoridade competente.',
+                        'es' => 'Compartimos datos solo con proveedores que sostienen la operación (hosting en la nube, envío de e-mails y mensajes, proveedores de modelos de IA, analytics y medios de pago), siempre bajo contrato e instrucciones de WMST, o cuando exista obligación legal u orden de autoridad competente.',
+                        'en' => 'We share data only with vendors that support our operation (cloud hosting, email and messaging delivery, AI model providers, analytics and payment processors), always under contract and WMST instructions, or when required by law or a competent authority.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '6. Transferência internacional', 'es' => '6. Transferencia internacional', 'en' => '6. International transfers']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Parte da infraestrutura e dos provedores de IA que utilizamos está fora do Brasil. Nesses casos adotamos salvaguardas contratuais compatíveis com a LGPD para manter o mesmo nível de proteção.',
+                        'es' => 'Parte de la infraestructura y de los proveedores de IA que utilizamos está fuera de Brasil. En esos casos adoptamos salvaguardas contractuales compatibles con la LGPD para mantener el mismo nivel de protección.',
+                        'en' => 'Part of the infrastructure and AI providers we use is located outside Brazil. In those cases we apply contractual safeguards compatible with the LGPD to keep the same level of protection.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '7. Retenção e eliminação', 'es' => '7. Retención y eliminación', 'en' => '7. Retention and deletion']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Mantemos os dados pelo tempo necessário às finalidades descritas ou pelos prazos legais aplicáveis (por exemplo, registros de acesso por 6 meses e documentos fiscais por 5 anos). Encerrado o prazo, os dados são eliminados de forma segura ou anonimizados.',
+                        'es' => 'Conservamos los datos por el tiempo necesario para las finalidades descritas o por los plazos legales aplicables (por ejemplo, registros de acceso por 6 meses y documentos fiscales por 5 años). Vencido el plazo, los datos se eliminan de forma segura o se anonimizan.',
+                        'en' => 'We keep data for as long as the stated purposes require or for the applicable legal periods (for example, access logs for 6 months and tax records for 5 years). Once the period ends, data is securely deleted or anonymised.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '8. Segurança da informação', 'es' => '8. Seguridad de la información', 'en' => '8. Information security']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Adotamos criptografia em trânsito (HTTPS), controle de acesso por perfil, segregação de ambientes, registro de eventos, backups e revisão periódica de dependências. Nenhum sistema é totalmente imune, mas incidentes relevantes são comunicados aos titulares e à ANPD conforme a lei.',
+                        'es' => 'Adoptamos cifrado en tránsito (HTTPS), control de acceso por perfil, segregación de ambientes, registro de eventos, copias de seguridad y revisión periódica de dependencias. Ningún sistema es totalmente inmune, pero los incidentes relevantes se comunican a los titulares y a la ANPD según la ley.',
+                        'en' => 'We use encryption in transit (HTTPS), role-based access control, environment segregation, event logging, backups and periodic dependency reviews. No system is fully immune, but material incidents are reported to data subjects and to the Brazilian authority (ANPD) as required by law.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '9. Cookies e medição', 'es' => '9. Cookies y medición', 'en' => '9. Cookies and analytics']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Usamos cookies essenciais (sessão e segurança) e cookies de medição agregada, como Google Analytics e Search Console, para entender o uso do site. Você pode bloquear ou apagar cookies no navegador; recursos que dependem de sessão podem deixar de funcionar.',
+                        'es' => 'Usamos cookies esenciales (sesión y seguridad) y cookies de medición agregada, como Google Analytics y Search Console, para entender el uso del sitio. Puedes bloquear o borrar cookies en el navegador; los recursos que dependen de la sesión pueden dejar de funcionar.',
+                        'en' => 'We use essential cookies (session and security) and aggregate measurement cookies such as Google Analytics and Search Console to understand site usage. You may block or clear cookies in your browser; session-dependent features may stop working.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '10. Atualizações desta política', 'es' => '10. Actualizaciones de esta política', 'en' => '10. Updates to this policy']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Podemos atualizar esta política para refletir mudanças legais, técnicas ou operacionais. A versão vigente fica sempre nesta página, com a data de atualização no topo. Mudanças relevantes são comunicadas por e-mail ou aviso no sistema.',
+                        'es' => 'Podemos actualizar esta política para reflejar cambios legales, técnicos u operativos. La versión vigente está siempre en esta página, con la fecha de actualización arriba. Los cambios relevantes se comunican por e-mail o aviso en el sistema.',
+                        'en' => 'We may update this policy to reflect legal, technical or operational changes. The current version always lives on this page, with the update date at the top. Material changes are announced by email or in-app notice.',
+                    ])],
+                    'items' => [],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Termos de Uso do site e das plataformas WMST.
+     *
+     * @return array{updatedAt: string, intro: string, sections: array<int, array{title: string, body: array<int, string>, items: array<int, string>}>}
+     */
+    public static function termsOfUse(string $locale = 'pt_BR'): array
+    {
+        return [
+            'updatedAt' => self::pick($locale, [
+                'pt_BR' => '05/08/2026',
+                'es' => '05/08/2026',
+                'en' => '2026-08-05',
+            ]),
+            'intro' => self::pick($locale, [
+                'pt_BR' => 'Estes Termos regulam o acesso ao site da WMST — W.M Soluções Tecnológicas e o uso das plataformas, automações e agentes de IA que disponibilizamos. Ao navegar ou contratar, você concorda com as condições abaixo.',
+                'es' => 'Estos Términos regulan el acceso al sitio de WMST — W.M Soluções Tecnológicas y el uso de las plataformas, automatizaciones y agentes de IA que ofrecemos. Al navegar o contratar, aceptas las condiciones siguientes.',
+                'en' => 'These Terms govern access to the WMST — W.M Soluções Tecnológicas website and the use of the platforms, automations and AI agents we provide. By browsing or contracting, you agree to the conditions below.',
+            ]),
+            'sections' => [
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '1. Aceitação', 'es' => '1. Aceptación', 'en' => '1. Acceptance']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'O uso do site e dos serviços implica aceitação integral destes Termos e da Política de Privacidade. Se você não concordar com alguma condição, não utilize a plataforma.',
+                        'es' => 'El uso del sitio y de los servicios implica la aceptación íntegra de estos Términos y de la Política de Privacidad. Si no estás de acuerdo con alguna condición, no utilices la plataforma.',
+                        'en' => 'Using the site and services means full acceptance of these Terms and of the Privacy Policy. If you disagree with any condition, do not use the platform.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '2. Objeto', 'es' => '2. Objeto', 'en' => '2. Scope']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'A WMST desenvolve software sob medida, automações, integrações e agentes de inteligência artificial, além de operar produtos próprios como Agenda Clinic, IBOX Delivery e Conecta. O escopo, prazos e valores de cada projeto são definidos em proposta ou contrato específico, que prevalece sobre estes Termos em caso de conflito.',
+                        'es' => 'WMST desarrolla software a medida, automatizaciones, integraciones y agentes de inteligencia artificial, además de operar productos propios como Agenda Clinic, IBOX Delivery y Conecta. El alcance, los plazos y los valores de cada proyecto se definen en propuesta o contrato específico, que prevalece sobre estos Términos en caso de conflicto.',
+                        'en' => 'WMST builds custom software, automations, integrations and AI agents, and also operates its own products such as Agenda Clinic, IBOX Delivery and Conecta. Scope, deadlines and pricing for each project are set in a specific proposal or contract, which prevails over these Terms in case of conflict.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '3. Cadastro e conta', 'es' => '3. Registro y cuenta', 'en' => '3. Account registration']),
+                    'body' => [],
+                    'items' => [
+                        self::pick($locale, [
+                            'pt_BR' => 'Informe dados verdadeiros, completos e mantidos atualizados.',
+                            'es' => 'Proporciona datos verdaderos, completos y actualizados.',
+                            'en' => 'Provide truthful, complete and up-to-date information.',
+                        ]),
+                        self::pick($locale, [
+                            'pt_BR' => 'As credenciais são pessoais e intransferíveis; você responde pelas ações realizadas na sua conta.',
+                            'es' => 'Las credenciales son personales e intransferibles; respondes por las acciones realizadas en tu cuenta.',
+                            'en' => 'Credentials are personal and non-transferable; you are responsible for activity under your account.',
+                        ]),
+                        self::pick($locale, [
+                            'pt_BR' => 'Comunique imediatamente qualquer suspeita de acesso não autorizado.',
+                            'es' => 'Comunica de inmediato cualquier sospecha de acceso no autorizado.',
+                            'en' => 'Report any suspected unauthorised access immediately.',
+                        ]),
+                    ],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '4. Uso permitido', 'es' => '4. Uso permitido', 'en' => '4. Acceptable use']),
+                    'body' => [],
+                    'items' => [
+                        self::pick($locale, [
+                            'pt_BR' => 'Utilizar os serviços de forma lícita, sem violar direitos de terceiros nem a legislação vigente.',
+                            'es' => 'Utilizar los servicios de forma lícita, sin violar derechos de terceros ni la legislación vigente.',
+                            'en' => 'Use the services lawfully, without violating third-party rights or applicable law.',
+                        ]),
+                        self::pick($locale, [
+                            'pt_BR' => 'Não tentar burlar limites técnicos, aplicar engenharia reversa, extrair dados em massa ou sobrecarregar a infraestrutura.',
+                            'es' => 'No intentar eludir límites técnicos, aplicar ingeniería inversa, extraer datos masivamente ni sobrecargar la infraestructura.',
+                            'en' => 'Do not attempt to bypass technical limits, reverse engineer, scrape data in bulk or overload the infrastructure.',
+                        ]),
+                        self::pick($locale, [
+                            'pt_BR' => 'Não usar os agentes de IA para spam, fraude, discriminação, conteúdo ilegal ou disparo de mensagens sem consentimento do destinatário.',
+                            'es' => 'No usar los agentes de IA para spam, fraude, discriminación, contenido ilegal ni envío de mensajes sin consentimiento del destinatario.',
+                            'en' => 'Do not use the AI agents for spam, fraud, discrimination, illegal content or messaging recipients without their consent.',
+                        ]),
+                    ],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '5. Conteúdo gerado por IA', 'es' => '5. Contenido generado por IA', 'en' => '5. AI-generated content']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Respostas produzidas por modelos de inteligência artificial podem conter imprecisões e não substituem aconselhamento profissional (médico, jurídico, contábil ou financeiro). Cabe ao usuário revisar o conteúdo antes de utilizá-lo em decisões de negócio.',
+                        'es' => 'Las respuestas producidas por modelos de inteligencia artificial pueden contener imprecisiones y no sustituyen el asesoramiento profesional (médico, jurídico, contable o financiero). Corresponde al usuario revisar el contenido antes de usarlo en decisiones de negocio.',
+                        'en' => 'Answers produced by AI models may contain inaccuracies and do not replace professional advice (medical, legal, accounting or financial). Users must review the output before relying on it for business decisions.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '6. Disponibilidade e suporte', 'es' => '6. Disponibilidad y soporte', 'en' => '6. Availability and support']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Trabalhamos para manter alta disponibilidade, mas o serviço pode ser interrompido para manutenção programada, correções emergenciais ou por eventos fora do nosso controle, como falhas de provedores, conectividade ou caso fortuito e força maior.',
+                        'es' => 'Trabajamos para mantener alta disponibilidad, pero el servicio puede interrumpirse por mantenimiento programado, correcciones de emergencia o eventos fuera de nuestro control, como fallos de proveedores, conectividad o caso fortuito y fuerza mayor.',
+                        'en' => 'We work to keep high availability, but service may be interrupted for scheduled maintenance, emergency fixes or events beyond our control such as vendor outages, connectivity issues or force majeure.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '7. Serviços de terceiros', 'es' => '7. Servicios de terceros', 'en' => '7. Third-party services']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'As plataformas podem integrar serviços de terceiros, como WhatsApp, Instagram, provedores de pagamento e modelos de IA. O uso desses serviços fica sujeito também aos termos e políticas dos respectivos fornecedores.',
+                        'es' => 'Las plataformas pueden integrar servicios de terceros, como WhatsApp, Instagram, proveedores de pago y modelos de IA. El uso de esos servicios queda sujeto también a los términos y políticas de los respectivos proveedores.',
+                        'en' => 'The platforms may integrate third-party services such as WhatsApp, Instagram, payment providers and AI models. Using them is also subject to those vendors terms and policies.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '8. Propriedade intelectual', 'es' => '8. Propiedad intelectual', 'en' => '8. Intellectual property']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Marca, identidade visual, código-fonte, interfaces e documentação da WMST são protegidos por direitos de propriedade intelectual. O contrato de cada projeto define a titularidade dos entregáveis; nada nestes Termos transfere licença sobre nossos produtos ou componentes reutilizáveis.',
+                        'es' => 'Marca, identidad visual, código fuente, interfaces y documentación de WMST están protegidos por derechos de propiedad intelectual. El contrato de cada proyecto define la titularidad de los entregables; nada en estos Términos transfiere licencia sobre nuestros productos o componentes reutilizables.',
+                        'en' => 'WMST brand, visual identity, source code, interfaces and documentation are protected by intellectual property rights. Each project contract defines ownership of the deliverables; nothing in these Terms grants a licence over our products or reusable components.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '9. Limitação de responsabilidade', 'es' => '9. Limitación de responsabilidad', 'en' => '9. Limitation of liability']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Salvo dolo, culpa grave ou disposição legal em contrário, a WMST não responde por danos indiretos, lucros cessantes ou perda de dados decorrentes do uso ou da indisponibilidade dos serviços. Direitos previstos no Código de Defesa do Consumidor permanecem preservados.',
+                        'es' => 'Salvo dolo, culpa grave o disposición legal en contrario, WMST no responde por daños indirectos, lucro cesante o pérdida de datos derivados del uso o de la indisponibilidad de los servicios. Los derechos previstos en la legislación de defensa del consumidor permanecen preservados.',
+                        'en' => 'Except in cases of wilful misconduct, gross negligence or where the law provides otherwise, WMST is not liable for indirect damages, lost profits or data loss arising from use or unavailability of the services. Consumer protection rights remain unaffected.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '10. Suspensão e encerramento', 'es' => '10. Suspensión y terminación', 'en' => '10. Suspension and termination']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Podemos suspender ou encerrar o acesso em caso de violação destes Termos, uso indevido da plataforma, risco à segurança ou inadimplência, mediante aviso prévio sempre que possível.',
+                        'es' => 'Podemos suspender o terminar el acceso en caso de violación de estos Términos, uso indebido de la plataforma, riesgo de seguridad o falta de pago, con aviso previo siempre que sea posible.',
+                        'en' => 'We may suspend or terminate access in case of breach of these Terms, misuse of the platform, security risk or non-payment, with prior notice whenever possible.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '11. Alterações destes Termos', 'es' => '11. Cambios en estos Términos', 'en' => '11. Changes to these Terms']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Estes Termos podem ser atualizados a qualquer momento. A versão vigente permanece nesta página, com a data da última atualização. O uso continuado após a publicação significa concordância com o novo texto.',
+                        'es' => 'Estos Términos pueden actualizarse en cualquier momento. La versión vigente permanece en esta página, con la fecha de la última actualización. El uso continuado tras la publicación significa aceptación del nuevo texto.',
+                        'en' => 'These Terms may be updated at any time. The current version stays on this page with the last update date. Continued use after publication means acceptance of the new text.',
+                    ])],
+                    'items' => [],
+                ],
+                [
+                    'title' => self::pick($locale, ['pt_BR' => '12. Legislação e foro', 'es' => '12. Legislación y jurisdicción', 'en' => '12. Governing law and venue']),
+                    'body' => [self::pick($locale, [
+                        'pt_BR' => 'Aplica-se a legislação brasileira. Fica eleito o foro da comarca de Lorena/SP para dirimir controvérsias, salvo hipótese legal diversa.',
+                        'es' => 'Se aplica la legislación brasileña. Se elige el foro de la comarca de Lorena/SP para dirimir controversias, salvo disposición legal distinta.',
+                        'en' => 'Brazilian law applies. The courts of Lorena/SP, Brazil, are elected to settle disputes, unless the law requires otherwise.',
+                    ])],
+                    'items' => [],
+                ],
+            ],
+        ];
+    }
+
+    /**
      * @param  array<string, string>  $values
      */
     private static function pick(string $locale, array $values): string
