@@ -15,6 +15,8 @@ const servicesPath = computed(() => (locale.value === 'pt_BR' ? '/solucoes' : `/
 const aboutPath = computed(() => (locale.value === 'pt_BR' ? '/sobre' : `/${locale.value}/sobre`));
 const casesPath = computed(() => (locale.value === 'pt_BR' ? '/cases' : `/${locale.value}/cases`));
 const contactPath = computed(() => (locale.value === 'pt_BR' ? '/contato' : `/${locale.value}/contato`));
+const privacyPath = computed(() => (locale.value === 'pt_BR' ? '/politica-de-privacidade' : `/${locale.value}/politica-de-privacidade`));
+const termsPath = computed(() => (locale.value === 'pt_BR' ? '/termos-de-uso' : `/${locale.value}/termos-de-uso`));
 
 const whatsappUrl = 'https://wa.me/5512982184879?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20WMST';
 </script>
@@ -49,7 +51,7 @@ const whatsappUrl = 'https://wa.me/5512982184879?text=Ol%C3%A1%2C%20gostaria%20d
             <slot />
         </main>
 
-        <PublicFooter :home-path="homePath" :blog-path="blogPath" :products-path="productsPath" :services-path="servicesPath" :about-path="aboutPath" :cases-path="casesPath" :contact-path="contactPath" />
+        <PublicFooter :home-path="homePath" :blog-path="blogPath" :products-path="productsPath" :services-path="servicesPath" :about-path="aboutPath" :cases-path="casesPath" :contact-path="contactPath" :privacy-path="privacyPath" :terms-path="termsPath" />
 
         <WhatsAppFloat :href="whatsappUrl" />
     </div>

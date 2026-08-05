@@ -11,6 +11,8 @@ defineProps<{
     aboutPath: string;
     casesPath: string;
     contactPath: string;
+    privacyPath: string;
+    termsPath: string;
 }>();
 
 const year = new Date().getFullYear();
@@ -82,8 +84,8 @@ const year = new Date().getFullYear();
             <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-zinc-500 md:flex-row md:px-8">
                 <p>&copy; {{ year }} WMST — W.M Soluções Tecnológicas. Todos os direitos reservados.</p>
                 <div class="flex gap-4">
-                    <a href="#" class="hover:text-zinc-200">Política de Privacidade</a>
-                    <a href="#" class="hover:text-zinc-200">Termos de Uso</a>
+                    <Link :href="privacyPath" class="hover:text-zinc-200">Política de Privacidade</Link>
+                    <Link :href="termsPath" class="hover:text-zinc-200">Termos de Uso</Link>
                 </div>
             </div>
         </div>

@@ -26,6 +26,8 @@ class SitemapController extends Controller
             ['path' => '/sobre', 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['path' => '/contato', 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['path' => '/blog', 'priority' => '0.9', 'changefreq' => 'daily'],
+            ['path' => '/politica-de-privacidade', 'priority' => '0.3', 'changefreq' => 'yearly'],
+            ['path' => '/termos-de-uso', 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
 
         foreach ($staticPaths as $entry) {
