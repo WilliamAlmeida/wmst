@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { X } from 'lucide-vue-next';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import ScanFrame from './ScanFrame.vue';
 
 withDefaults(
@@ -25,7 +25,9 @@ onMounted(() => {
 });
 
 const onKey = (event: KeyboardEvent): void => {
-    if (event.key === 'Escape') open.value = false;
+    if (event.key === 'Escape') {
+open.value = false;
+}
 };
 
 watch(open, (isOpen) => {

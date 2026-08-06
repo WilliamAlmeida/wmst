@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
 import {
     Brain,
     MessageCircle,
@@ -15,23 +14,24 @@ import {
     TrendingUp,
     Clock,
     Target,
-    CheckCircle2,
 } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
 
-import ParticleNetworkBg from '@/components/public/hero/ParticleNetworkBg.vue';
-import { useSeo } from '@/composables/useSeo';
-import Reveal from '@/components/public/Reveal.vue';
-import SectionHeading from '@/components/public/SectionHeading.vue';
-import StatTile from '@/components/public/StatTile.vue';
-import FeatureCard from '@/components/public/FeatureCard.vue';
-import ProductCard from '@/components/public/ProductCard.vue';
-import ServiceCard from '@/components/public/ServiceCard.vue';
 import CaseHighlight from '@/components/public/CaseHighlight.vue';
+import FeatureCard from '@/components/public/FeatureCard.vue';
+import ParticleNetworkBg from '@/components/public/hero/ParticleNetworkBg.vue';
+import ProductCard from '@/components/public/ProductCard.vue';
+import Reveal from '@/components/public/Reveal.vue';
+import ScanFrame from '@/components/public/ScanFrame.vue';
+import SectionHeading from '@/components/public/SectionHeading.vue';
+import ServiceCard from '@/components/public/ServiceCard.vue';
+import StatTile from '@/components/public/StatTile.vue';
 import TestimonialCard from '@/components/public/TestimonialCard.vue';
 import TrialModal from '@/components/public/TrialModal.vue';
-import ScanFrame from '@/components/public/ScanFrame.vue';
+import { useSeo } from '@/composables/useSeo';
 import { vSpotlight } from '@/directives/spotlight';
 import { vTilt } from '@/directives/tilt';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 type Locale = 'pt_BR' | 'es' | 'en';
 
@@ -53,6 +53,13 @@ const props = defineProps<{
 }>();
 
 const trialOpen = ref(false);
+
+const trackHomeWhatsAppClick = (): void => {
+    trackMetaEvent('Contact', {
+        channel: 'whatsapp',
+        placement: 'home_hero',
+    });
+};
 
 const wpp = (text: string): string => `${props.whatsappBase}${encodeURIComponent(text)}`;
 
@@ -283,6 +290,7 @@ const websiteSchema = JSON.stringify({
                         target="_blank"
                         rel="noopener noreferrer"
                         class="spotlight-btn-dark inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:border-brand hover:text-brand"
+                        @click="trackHomeWhatsAppClick"
                     >
                         <MessageCircle class="h-5 w-5" />
                         {{ copy.ctaWhats }}

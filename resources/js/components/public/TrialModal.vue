@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useForm, usePage } from '@inertiajs/vue3';
-import { onMounted, ref, watch } from 'vue';
 import { X, Sparkles, CheckCircle2 } from 'lucide-vue-next';
-import { vSpotlight } from '@/directives/spotlight';
-import { maskBrazilPhone } from '@/lib/phone';
+import { onMounted, ref, watch } from 'vue';
 import TrialSignupController from '@/actions/App/Http/Controllers/Public/TrialSignupController';
+import { vSpotlight } from '@/directives/spotlight';
+import { trackMetaEvent } from '@/lib/metaPixel';
+import { maskBrazilPhone } from '@/lib/phone';
 
 type Locale = 'pt_BR' | 'es' | 'en';
 
@@ -50,6 +51,14 @@ watch(
     (val) => {
         if (val?.status === 'created') {
             created.value = val;
+
+            trackMetaEvent('Lead', {
+                lead_type: 'trial_signup',
+                agent_slug: trialForm.ai_agent_slug || 'auto',
+                product_interest: trialForm.product,
+                source: 'trial_modal',
+            });
+
             trialForm.reset();
         }
     },

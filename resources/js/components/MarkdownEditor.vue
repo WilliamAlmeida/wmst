@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue';
 import { Bold, Code, Eye, Heading2, Italic, Link2, List, ListOrdered, Pencil, Quote } from 'lucide-vue-next';
+import { computed, nextTick, ref } from 'vue';
 import { renderMarkdown } from '@/lib/markdown';
 
 const props = withDefaults(

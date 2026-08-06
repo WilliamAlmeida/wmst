@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { computed } from 'vue';
 import { MessageCircle, Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-vue-next';
-import SectionHeading from '@/components/public/SectionHeading.vue';
+import { computed } from 'vue';
 import Reveal from '@/components/public/Reveal.vue';
+import SectionHeading from '@/components/public/SectionHeading.vue';
 import { vSpotlight } from '@/directives/spotlight';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 interface Contact { whatsapp: string; phone: string; email: string; address: string; hours: string; }
 interface Service { slug: string; title: string; whatsapp: string; }
@@ -89,6 +90,7 @@ const copy = computed(() => {
             ctaWhatsapp: 'Start conversation on WhatsApp',
         },
     } as const;
+
     return map[props.locale as keyof typeof map] ?? map.pt_BR;
 });
 
@@ -102,6 +104,14 @@ const orgSchema = computed(() => JSON.stringify({
         { '@type': 'ContactPoint', telephone: props.contact.phone, email: props.contact.email, contactType: 'sales', areaServed: 'BR', availableLanguage: ['Portuguese', 'Spanish', 'English'] },
     ],
 }));
+
+const trackContactChannel = (channel: 'whatsapp' | 'phone' | 'email', placement: string): void => {
+    trackMetaEvent('Contact', {
+        channel,
+        placement,
+        page: 'contact',
+    });
+};
 </script>
 
 <template>
@@ -127,7 +137,7 @@ const orgSchema = computed(() => JSON.stringify({
                         {{ copy.heading }} <span class="gradient-text-light">{{ copy.highlight }}</span>
                     </h1>
                     <p class="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">{{ copy.description2 }}</p>
-                    <a v-spotlight :href="contact.whatsapp" target="_blank" rel="noopener noreferrer" class="spotlight-btn mt-8 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#1fb955]">
+                    <a v-spotlight :href="contact.whatsapp" target="_blank" rel="noopener noreferrer" class="spotlight-btn mt-8 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#1fb955]" @click="trackContactChannel('whatsapp', 'contact_hero_cta')">
                         <MessageCircle class="h-5 w-5" /> {{ copy.ctaWhatsapp }}
                     </a>
                 </Reveal>
@@ -140,7 +150,7 @@ const orgSchema = computed(() => JSON.stringify({
                 <SectionHeading :title="copy.channelsTitle + ' '" :highlight="copy.channelsHighlight" />
                 <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     <Reveal>
-                        <a v-spotlight :href="contact.whatsapp" target="_blank" rel="noopener noreferrer" class="group spotlight-card flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                        <a v-spotlight :href="contact.whatsapp" target="_blank" rel="noopener noreferrer" class="group spotlight-card flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl" @click="trackContactChannel('whatsapp', 'contact_channels_whatsapp')">
                             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-2 text-white">
                                 <MessageCircle class="h-6 w-6" />
                             </div>
@@ -150,7 +160,7 @@ const orgSchema = computed(() => JSON.stringify({
                         </a>
                     </Reveal>
                     <Reveal :delay="80">
-                        <a v-spotlight :href="`tel:${contact.phone.replace(/\D/g, '')}`" class="group spotlight-card flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                        <a v-spotlight :href="`tel:${contact.phone.replace(/\D/g, '')}`" class="group spotlight-card flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl" @click="trackContactChannel('phone', 'contact_channels_phone')">
                             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-2 text-white">
                                 <Phone class="h-6 w-6" />
                             </div>
@@ -160,7 +170,7 @@ const orgSchema = computed(() => JSON.stringify({
                         </a>
                     </Reveal>
                     <Reveal :delay="160">
-                        <a v-spotlight :href="`mailto:${contact.email}`" class="group spotlight-card flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                        <a v-spotlight :href="`mailto:${contact.email}`" class="group spotlight-card flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl" @click="trackContactChannel('email', 'contact_channels_email')">
                             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-2 text-white">
                                 <Mail class="h-6 w-6" />
                             </div>
@@ -196,7 +206,7 @@ const orgSchema = computed(() => JSON.stringify({
                 <SectionHeading :title="copy.quickTitle + ' '" :highlight="copy.quickHighlight" :description="copy.quickDescription" />
                 <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     <Reveal v-for="(s, i) in services" :key="s.slug" :delay="i * 60">
-                        <a v-spotlight :href="s.whatsapp" target="_blank" rel="noopener noreferrer" class="group spotlight-card flex h-full items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+                        <a v-spotlight :href="s.whatsapp" target="_blank" rel="noopener noreferrer" class="group spotlight-card flex h-full items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg" @click="trackContactChannel('whatsapp', `contact_service_${s.slug}`)">
                             <div class="flex items-start gap-3">
                                 <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-brand-2" />
                                 <div>

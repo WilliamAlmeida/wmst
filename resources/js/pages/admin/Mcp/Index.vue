@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
 import { Check, Copy, Eye, EyeOff, Plug, ServerCog, ShieldCheck, Terminal, Wrench } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
 import McpController from '@/actions/App/Http/Controllers/Admin/McpController';
 import Heading from '@/components/Heading.vue';
 import { Badge } from '@/components/ui/badge';
@@ -67,7 +67,9 @@ const copy = async (key: string, value: string): Promise<void> => {
     await navigator.clipboard.writeText(value);
     copiedKey.value = key;
     setTimeout(() => {
-        if (copiedKey.value === key) copiedKey.value = null;
+        if (copiedKey.value === key) {
+copiedKey.value = null;
+}
     }, 1500);
 };
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Component } from 'vue';
 import { ArrowRight } from 'lucide-vue-next';
+import type { Component } from 'vue';
 import { vSpotlight } from '@/directives/spotlight';
 
 defineProps<{

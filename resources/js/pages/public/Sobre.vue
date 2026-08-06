@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
 import { Zap, ShieldCheck, Heart, Sparkles, MessageCircle, ArrowRight, MapPin, Mail, Phone, Clock } from 'lucide-vue-next';
-import SectionHeading from '@/components/public/SectionHeading.vue';
+import { computed } from 'vue';
 import Reveal from '@/components/public/Reveal.vue';
+import SectionHeading from '@/components/public/SectionHeading.vue';
 import StatTile from '@/components/public/StatTile.vue';
 import { vSpotlight } from '@/directives/spotlight';
 
@@ -89,6 +89,7 @@ const copy = computed(() => {
             contactPath: '/en/contato',
         },
     } as const;
+
     return map[props.locale as keyof typeof map] ?? map.pt_BR;
 });
 

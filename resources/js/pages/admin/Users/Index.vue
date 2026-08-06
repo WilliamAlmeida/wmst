@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
 import { Check, Copy, Eye, EyeOff, RefreshCw, Trash2, UserPlus } from 'lucide-vue-next';
+import { ref } from 'vue';
 import UserController from '@/actions/App/Http/Controllers/Admin/UserController';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
@@ -54,16 +54,21 @@ const generatePassword = (length = 16): void => {
     const values = new Uint32Array(length);
     crypto.getRandomValues(values);
     let out = '';
+
     for (let i = 0; i < length; i++) {
         out += chars[values[i] % chars.length];
     }
+
     form.password = out;
     showPassword.value = true;
     copied.value = false;
 };
 
 const copyPassword = async (): Promise<void> => {
-    if (!form.password) return;
+    if (!form.password) {
+return;
+}
+
     await navigator.clipboard.writeText(form.password);
     copied.value = true;
     setTimeout(() => (copied.value = false), 1500);
@@ -81,8 +86,14 @@ const submit = (): void => {
 };
 
 const destroy = (user: UserItem): void => {
-    if (user.is_current) return;
-    if (!confirm(`Excluir o usuário ${user.name}? Esta ação não pode ser desfeita.`)) return;
+    if (user.is_current) {
+return;
+}
+
+    if (!confirm(`Excluir o usuário ${user.name}? Esta ação não pode ser desfeita.`)) {
+return;
+}
+
     router.delete(UserController.destroy(user.id).url, { preserveScroll: true });
 };
 </script>

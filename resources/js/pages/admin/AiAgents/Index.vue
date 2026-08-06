@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
 import { Bot, Link2, Mic, MicOff, Pencil, Plus, Sparkles } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
 import AgentShareLinkController from '@/actions/App/Http/Controllers/Admin/AgentShareLinkController';
 import AiAgentController from '@/actions/App/Http/Controllers/Admin/AiAgentController';
 import Heading from '@/components/Heading.vue';

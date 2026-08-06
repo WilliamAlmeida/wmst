@@ -69,8 +69,17 @@ onMounted(() => {
             p.x += p.vx;
             p.y += p.vy;
 
-            if (p.x < -20) { p.x = width + 20; } else if (p.x > width + 20) { p.x = -20; }
-            if (p.y < -20) { p.y = height + 20; } else if (p.y > height + 20) { p.y = -20; }
+            if (p.x < -20) {
+ p.x = width + 20; 
+} else if (p.x > width + 20) {
+ p.x = -20; 
+}
+
+            if (p.y < -20) {
+ p.y = height + 20; 
+} else if (p.y > height + 20) {
+ p.y = -20; 
+}
         }
 
         for (let i = 0; i < particles.length; i++) {

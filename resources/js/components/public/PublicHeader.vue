@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
 import { Menu, X, MessageCircle } from 'lucide-vue-next';
-import BrandMark from './BrandMark.vue';
+import { computed, ref } from 'vue';
 import { vSpotlight } from '@/directives/spotlight';
+import { trackMetaEvent } from '@/lib/metaPixel';
+import BrandMark from './BrandMark.vue';
 
 const props = defineProps<{
     homePath: string;
@@ -27,6 +28,13 @@ const navLinks = computed(() => [
     { label: 'Blog', href: props.blogPath, isLink: true },
     { label: 'Contato', href: props.contactPath, isLink: true },
 ]);
+
+const trackWhatsAppClick = (placement: 'header_desktop' | 'header_mobile'): void => {
+    trackMetaEvent('Contact', {
+        channel: 'whatsapp',
+        placement,
+    });
+};
 </script>
 
 <template>
@@ -69,6 +77,7 @@ const navLinks = computed(() => [
                     target="_blank"
                     rel="noopener noreferrer"
                     class="spotlight-btn inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1fb955]"
+                    @click="trackWhatsAppClick('header_desktop')"
                 >
                     <MessageCircle class="h-4 w-4" />
                     Fale no WhatsApp
@@ -117,6 +126,7 @@ const navLinks = computed(() => [
                     target="_blank"
                     rel="noopener noreferrer"
                     class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white"
+                    @click="trackWhatsAppClick('header_mobile')"
                 >
                     <MessageCircle class="h-4 w-4" />
                     Fale no WhatsApp

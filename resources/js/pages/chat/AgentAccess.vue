@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { computed, nextTick, onMounted, ref } from 'vue';
 import { Bot, Keyboard, Loader2, Lock, MessageCircle, Mic, MicOff, Send, ShieldCheck } from 'lucide-vue-next';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -281,6 +281,7 @@ const sendMessage = async (): Promise<void> => {
             messages.value.pop();
             draft.value = text;
         }
+
         chatError.value = message;
     };
 

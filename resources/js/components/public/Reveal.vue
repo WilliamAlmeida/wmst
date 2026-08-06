@@ -20,6 +20,7 @@ let observer: IntersectionObserver | null = null;
 onMounted(() => {
     if (!el.value || typeof IntersectionObserver === 'undefined') {
         el.value?.classList.add('is-visible');
+
         return;
     }
 
@@ -29,6 +30,7 @@ onMounted(() => {
                 window.setTimeout(() => {
                     entry.target.classList.add('is-visible');
                 }, props.delay);
+
                 if (props.once && observer) {
                     observer.unobserve(entry.target);
                 }

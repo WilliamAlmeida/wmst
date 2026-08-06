@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { ref, watch } from 'vue';
 import { Search, Tag as TagIcon, Clock, ArrowRight, Sparkles } from 'lucide-vue-next';
+import { ref, watch } from 'vue';
 import PostCoverFallback from '@/components/public/hero/PostCoverFallback.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import SectionHeading from '@/components/public/SectionHeading.vue';
@@ -79,7 +79,11 @@ const blogIndexUrl = (params: Record<string, string | null>): string => {
     const base = props.locale === 'pt_BR' ? '/blog' : `/${props.locale}/blog`;
 
     const cleaned: Record<string, string> = {};
-    Object.entries(params).forEach(([k, v]) => { if (v) { cleaned[k] = v; } });
+    Object.entries(params).forEach(([k, v]) => {
+ if (v) {
+ cleaned[k] = v; 
+} 
+});
     const qs = new URLSearchParams(cleaned).toString();
 
     return qs ? `${base}?${qs}` : base;
@@ -87,7 +91,10 @@ const blogIndexUrl = (params: Record<string, string | null>): string => {
 
 let timer: ReturnType<typeof setTimeout> | null = null;
 watch(search, (val) => {
-    if (timer) { clearTimeout(timer); }
+    if (timer) {
+ clearTimeout(timer); 
+}
+
     timer = setTimeout(() => {
         router.visit(blogIndexUrl({ category: props.filters.category, q: val }), {
             preserveState: true,

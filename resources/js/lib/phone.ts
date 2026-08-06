@@ -18,6 +18,7 @@ export function maskBrazilPhone(value: string): string {
 
     if (ddd) {
         out += ` (${ddd}`;
+
         if (ddd.length === 2) {
             out += ')';
         }
@@ -25,6 +26,7 @@ export function maskBrazilPhone(value: string): string {
 
     if (rest) {
         out += ' ';
+
         if (rest.length <= 4) {
             out += rest;
         } else if (rest.length <= 8) {

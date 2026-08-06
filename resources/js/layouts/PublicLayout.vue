@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Head, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import PublicHeader from '@/components/public/PublicHeader.vue';
 import PublicFooter from '@/components/public/PublicFooter.vue';
+import PublicHeader from '@/components/public/PublicHeader.vue';
 import WhatsAppFloat from '@/components/public/WhatsAppFloat.vue';
 
 const page = usePage<{ locale?: string; auth: { user?: { id: number } | null } }>();

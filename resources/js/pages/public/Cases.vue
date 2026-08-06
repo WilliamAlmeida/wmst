@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
 import { TrendingUp, Clock, Target, ArrowRight, MessageCircle, CheckCircle2 } from 'lucide-vue-next';
-import SectionHeading from '@/components/public/SectionHeading.vue';
+import { computed } from 'vue';
 import Reveal from '@/components/public/Reveal.vue';
+import SectionHeading from '@/components/public/SectionHeading.vue';
 import TestimonialCard from '@/components/public/TestimonialCard.vue';
 import { vSpotlight } from '@/directives/spotlight';
 
@@ -91,6 +91,7 @@ const copy = computed(() => {
             whatsapp: 'https://wa.me/5512982184879?text=Hi, I saw the WMST cases and want to chat',
         },
     } as const;
+
     return map[props.locale as keyof typeof map] ?? map.pt_BR;
 });
 

@@ -2,8 +2,8 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-vue-next';
 import Reveal from '@/components/public/Reveal.vue';
-import SectionHeading from '@/components/public/SectionHeading.vue';
 import ScanFrame from '@/components/public/ScanFrame.vue';
+import SectionHeading from '@/components/public/SectionHeading.vue';
 import { useSeo } from '@/composables/useSeo';
 import { vSpotlight } from '@/directives/spotlight';
 

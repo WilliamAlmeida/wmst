@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { computed, onMounted, ref } from 'vue';
 import { Clock, Calendar, ArrowLeft, ArrowRight, Share2, Sparkles, MessageCircle, ListTree, Eye, Pencil, Volume2, Pause, Play, Square } from 'lucide-vue-next';
+import { computed, onMounted, ref } from 'vue';
 import AnimatedHeroBg from '@/components/public/hero/AnimatedHeroBg.vue';
 import PostCoverFallback from '@/components/public/hero/PostCoverFallback.vue';
 import Reveal from '@/components/public/Reveal.vue';
@@ -100,7 +100,10 @@ const relatedUrl = (slug: string): string => {
 const activeAnchor = ref<string>('');
 
 onMounted(() => {
-    if (typeof IntersectionObserver === 'undefined') { return; }
+    if (typeof IntersectionObserver === 'undefined') {
+ return; 
+}
+
     const headings = document.querySelectorAll<HTMLElement>('article h2[id], article h3[id]');
     const obs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -116,14 +119,19 @@ onMounted(() => {
 
 // Registra 1 view por visitante a cada 24h (dedup via localStorage), nunca no preview.
 const registerView = (): void => {
-    if (props.isPreview || typeof window === 'undefined') { return; }
+    if (props.isPreview || typeof window === 'undefined') {
+ return; 
+}
 
     const key = `wmst_post_view_${props.post.id}`;
     const dayMs = 24 * 60 * 60 * 1000;
 
     try {
         const last = Number(window.localStorage.getItem(key) ?? '0');
-        if (Date.now() - last < dayMs) { return; }
+
+        if (Date.now() - last < dayMs) {
+ return; 
+}
     } catch {
         // localStorage indisponível (modo privado): conta a view mesmo assim.
     }
@@ -136,7 +144,9 @@ const registerView = (): void => {
         keepalive: true,
     })
         .then(() => {
-            try { window.localStorage.setItem(key, String(Date.now())); } catch { /* ignora */ }
+            try {
+ window.localStorage.setItem(key, String(Date.now())); 
+} catch { /* ignora */ }
         })
         .catch(() => { /* silencioso: contagem de view não deve afetar a página */ });
 };
@@ -155,8 +165,13 @@ const articleText = (): string => {
 const toggleListen = (): void => tts.toggle(articleText());
 
 const listenLabel = computed(() => {
-    if (tts.status.value === 'playing') { return 'Pausar'; }
-    if (tts.status.value === 'paused') { return 'Continuar'; }
+    if (tts.status.value === 'playing') {
+ return 'Pausar'; 
+}
+
+    if (tts.status.value === 'paused') {
+ return 'Continuar'; 
+}
 
     return 'Ouvir artigo';
 });

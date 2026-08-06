@@ -21,7 +21,10 @@ export const vTilt: Directive<TiltEl, TiltOptions | undefined> = {
         const reduce =
             typeof window !== 'undefined' &&
             window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) return;
+
+        if (reduce) {
+return;
+}
 
         const max = binding.value?.max ?? 9;
         const scale = binding.value?.scale ?? 1.03;
@@ -49,7 +52,12 @@ export const vTilt: Directive<TiltEl, TiltOptions | undefined> = {
         el._tiltLeave = leave;
     },
     unmounted(el) {
-        if (el._tiltMove) el.removeEventListener('mousemove', el._tiltMove);
-        if (el._tiltLeave) el.removeEventListener('mouseleave', el._tiltLeave);
+        if (el._tiltMove) {
+el.removeEventListener('mousemove', el._tiltMove);
+}
+
+        if (el._tiltLeave) {
+el.removeEventListener('mouseleave', el._tiltLeave);
+}
     },
 };

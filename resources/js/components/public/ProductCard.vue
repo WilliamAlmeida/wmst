@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ArrowRight } from 'lucide-vue-next';
+import { vSpotlight } from '@/directives/spotlight';
 import ScanFrame from './ScanFrame.vue';
 import ZoomableImage from './ZoomableImage.vue';
-import { vSpotlight } from '@/directives/spotlight';
 
 defineProps<{
     name: string;
