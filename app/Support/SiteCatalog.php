@@ -456,9 +456,9 @@ class SiteCatalog
                     'en' => 'An association with about 200 member companies in São Paulo relying on a legacy system tied to third-party modules to bill members, pay suppliers and close the books.',
                 ]),
                 'solution' => self::pick($locale, [
-                    'pt_BR' => 'Assumimos e modernizamos o sistema, aproveitando os dados e as regras existentes: faturamento em lote, boletos de quatro bancos enviados por e-mail automaticamente, folha de pagamento, orçamento e exportação contábil pronta para o Sage, com perfis de acesso e auditoria.',
-                    'es' => 'Asumimos y modernizamos el sistema aprovechando datos y reglas existentes: facturación en lote, boletos de cuatro bancos enviados por e-mail automáticamente, nómina, presupuesto y exportación contable lista para Sage, con perfiles de acceso y auditoría.',
-                    'en' => 'We took over and modernized the system, reusing existing data and rules: batch billing, bank slips from four banks emailed automatically, payroll, budgeting and accounting export ready for Sage, with access roles and audit logs.',
+                    'pt_BR' => 'Assumimos e modernizamos o sistema, aproveitando os dados e as regras existentes: faturamento em lote, boletos de quatro bancos enviados por e-mail automaticamente, folha de pagamento, orçamento e exportação contábil pronta para o Sage, com perfis de acesso e auditoria. O ERP troca dados com o sistema de rastreabilidade de uma organização parceira, também desenvolvido pela WMST, sem digitação dupla.',
+                    'es' => 'Asumimos y modernizamos el sistema aprovechando datos y reglas existentes: facturación en lote, boletos de cuatro bancos enviados por e-mail automáticamente, nómina, presupuesto y exportación contable lista para Sage, con perfiles de acceso y auditoría. El ERP intercambia datos con el sistema de trazabilidad de una organización socia, también desarrollado por WMST, sin doble digitación.',
+                    'en' => 'We took over and modernized the system, reusing existing data and rules: batch billing, bank slips from four banks emailed automatically, payroll, budgeting and accounting export ready for Sage, with access roles and audit logs. The ERP exchanges data with a partner organization’s traceability system, also built by WMST, with no double entry.',
                 ]),
                 'result' => self::pick($locale, [
                     'pt_BR' => 'Mais de 10 mil títulos emitidos e 50 mil lançamentos contábeis gerados pelo sistema, com cada acesso controlado por perfil e auditado.',
@@ -484,9 +484,9 @@ class SiteCatalog
                     'en' => 'Batch, seal and distribution control was locked in a generic system, without proper access roles and with manual entry of the logistics operator’s invoices.',
                 ]),
                 'solution' => self::pick($locale, [
-                    'pt_BR' => 'Transformamos esse módulo em uma plataforma dedicada e multiempresa: as notas chegam automaticamente do sistema do operador logístico via API, cada alteração fica registrada e a fiscalização oficial tem um painel próprio, limitado aos seus estados.',
-                    'es' => 'Convertimos ese módulo en una plataforma dedicada y multiempresa: las notas llegan automáticamente del sistema del operador logístico vía API, cada cambio queda registrado y la fiscalización oficial tiene su propio panel.',
-                    'en' => 'We turned that module into a dedicated multi-company platform: invoices arrive automatically from the logistics operator via API, every change is logged and official inspectors get their own state-scoped dashboard.',
+                    'pt_BR' => 'Transformamos esse módulo em uma plataforma dedicada e multiempresa: as notas chegam automaticamente do sistema do operador logístico via API, cada alteração fica registrada e a fiscalização oficial tem um painel próprio, limitado aos seus estados. A plataforma se integra ao ERP da organização parceira, que usa os mesmos dados na gestão e na cobrança.',
+                    'es' => 'Convertimos ese módulo en una plataforma dedicada y multiempresa: las notas llegan automáticamente del sistema del operador logístico vía API, cada cambio queda registrado y la fiscalización oficial tiene su propio panel. La plataforma se integra al ERP de la organización socia, que usa los mismos datos en la gestión y la cobranza.',
+                    'en' => 'We turned that module into a dedicated multi-company platform: invoices arrive automatically from the logistics operator via API, every change is logged and official inspectors get their own state-scoped dashboard. The platform is integrated with the partner organization’s ERP, which uses the same data for management and billing.',
                 ]),
                 'result' => self::pick($locale, [
                     'pt_BR' => 'Mais de 13 mil registros de distribuição por ano acompanhados em 32 estados, com relatórios oficiais em PDF gerados com um clique.',
