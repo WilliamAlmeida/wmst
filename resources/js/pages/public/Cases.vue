@@ -2,6 +2,7 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { TrendingUp, Clock, Target, ArrowRight, MessageCircle, CheckCircle2, ShieldCheck, FileText, Landmark, Map as MapIcon, ExternalLink } from 'lucide-vue-next';
 import { computed } from 'vue';
+import JsonLd from '@/components/public/JsonLd.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import SectionHeading from '@/components/public/SectionHeading.vue';
 import TestimonialCard from '@/components/public/TestimonialCard.vue';
@@ -121,8 +122,8 @@ const itemListSchema = computed(() => JSON.stringify({
         <meta property="og:title" :content="copy.title" />
         <meta property="og:description" :content="copy.description" />
         <meta property="og:url" :content="canonicalUrl" />
-        <component :is="'script'" type="application/ld+json" v-html="itemListSchema" />
     </Head>
+    <JsonLd :schemas="[itemListSchema]" />
 
     <!-- HERO -->
         <section class="relative overflow-hidden bg-hero-dark py-24 text-white">

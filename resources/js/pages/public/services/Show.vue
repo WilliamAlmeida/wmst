@@ -2,6 +2,7 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle, Sparkles, ChevronRight } from 'lucide-vue-next';
 import { computed } from 'vue';
+import JsonLd from '@/components/public/JsonLd.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import { useSeo } from '@/composables/useSeo';
 import { vSpotlight } from '@/directives/spotlight';
@@ -167,10 +168,8 @@ const ogImage = defaultOgImage();
         <meta property="og:site_name" content="WMST" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" :content="ogImage" />
-        <component :is="'script'" type="application/ld+json" v-html="serviceSchema" />
-        <component :is="'script'" type="application/ld+json" v-html="breadcrumbSchema" />
-        <component :is="'script'" v-if="faqItems.length" type="application/ld+json" v-html="faqSchema" />
     </Head>
+    <JsonLd :schemas="[serviceSchema, breadcrumbSchema, faqItems.length ? faqSchema : null]" />
 
     <!-- HERO -->
     <section class="relative overflow-hidden bg-brand-radial">

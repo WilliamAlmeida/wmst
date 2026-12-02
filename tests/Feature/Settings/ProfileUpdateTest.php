@@ -83,3 +83,33 @@ test('correct password must be provided to delete account', function () {
 
     expect($user->fresh())->not->toBeNull();
 });
+test('author job title and bio can be updated for the blog', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'job_title' => 'Fundador da WMST',
+            'bio' => 'Desenvolvedor há mais de 15 anos.',
+        ])
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('profile.edit'));
+
+    $user->refresh();
+
+    expect($user->job_title)->toBe('Fundador da WMST')
+        ->and($user->bio)->toBe('Desenvolvedor há mais de 15 anos.');
+});
+
+test('author bio is limited to 600 characters', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'bio' => str_repeat('a', 601),
+        ])
+        ->assertSessionHasErrors('bio');
+});

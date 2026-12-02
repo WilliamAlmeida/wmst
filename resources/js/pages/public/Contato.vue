@@ -2,6 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import { MessageCircle, Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-vue-next';
 import { computed } from 'vue';
+import JsonLd from '@/components/public/JsonLd.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import SectionHeading from '@/components/public/SectionHeading.vue';
 import { vSpotlight } from '@/directives/spotlight';
@@ -124,8 +125,8 @@ const trackContactChannel = (channel: 'whatsapp' | 'phone' | 'email', placement:
         <meta property="og:title" :content="copy.title" />
         <meta property="og:description" :content="copy.description" />
         <meta property="og:url" :content="canonicalUrl" />
-        <component :is="'script'" type="application/ld+json" v-html="orgSchema" />
     </Head>
+    <JsonLd :schemas="[orgSchema]" />
 
     <!-- HERO -->
         <section class="relative overflow-hidden bg-hero-dark py-24 text-white">

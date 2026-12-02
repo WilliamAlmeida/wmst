@@ -79,6 +79,33 @@ const user = computed(() => page.props.auth.user);
                 <InputError class="mt-2" :message="errors.email" />
             </div>
 
+            <div class="grid gap-2">
+                <Label for="job_title">Cargo (exibido como autor no blog)</Label>
+                <Input
+                    id="job_title"
+                    class="mt-1 block w-full"
+                    name="job_title"
+                    :default-value="user.job_title ?? ''"
+                    maxlength="120"
+                    placeholder="Ex.: Fundador e desenvolvedor da WMST"
+                />
+                <InputError class="mt-2" :message="errors.job_title" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="bio">Mini-bio do autor</Label>
+                <textarea
+                    id="bio"
+                    name="bio"
+                    rows="4"
+                    maxlength="600"
+                    class="mt-1 block w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    placeholder="Experiência, especialidades e o que você faz na WMST. Aparece no fim dos posts do blog."
+                    :value="user.bio ?? ''"
+                />
+                <InputError class="mt-2" :message="errors.bio" />
+            </div>
+
             <div v-if="mustVerifyEmail && !user.email_verified_at">
                 <p class="-mt-4 text-sm text-muted-foreground">
                     Your email address is unverified.

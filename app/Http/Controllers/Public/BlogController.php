@@ -93,7 +93,7 @@ class BlogController extends Controller
             ->published()
             ->where('locale', $activeLocale)
             ->where('slug', $resolvedSlug)
-            ->with(['author:id,name', 'category:id,name,slug', 'tags:id,name,slug'])
+            ->with(['author:id,name,job_title,bio', 'category:id,name,slug', 'tags:id,name,slug'])
             ->firstOrFail();
 
         return $this->renderPostPage($post, $activeLocale, isPreview: false);
@@ -110,7 +110,7 @@ class BlogController extends Controller
 
         app()->setLocale($activeLocale);
 
-        $blogPost->load(['author:id,name', 'category:id,name,slug', 'tags:id,name,slug']);
+        $blogPost->load(['author:id,name,job_title,bio', 'category:id,name,slug', 'tags:id,name,slug']);
 
         return $this->renderPostPage($blogPost, $activeLocale, isPreview: true);
     }
@@ -165,6 +165,7 @@ class BlogController extends Controller
                 'excerpt' => $post->excerpt,
                 'content_html' => $contentHtml,
                 'toc' => $toc,
+                'faq' => $this->extractFaq($post->content),
                 'reading_time_minutes' => $post->reading_time_minutes,
                 'seo_title' => $post->seo_title,
                 'seo_description' => $post->seo_description,
@@ -184,6 +185,41 @@ class BlogController extends Controller
             ],
             'blogUrl' => $activeLocale === 'pt_BR' ? url($blogPath) : url('/'.$activeLocale.$blogPath),
         ]);
+    }
+
+    /**
+     * Extrai as perguntas frequentes do conteúdo (seção "## Perguntas frequentes",
+     * com cada pergunta em "### ") para gerar o schema FAQPage do post.
+     *
+     * @return array<int, array{question: string, answer: string}>
+     */
+    private function extractFaq(string $markdown): array
+    {
+        $markdown = str_replace("\r\n", "\n", $markdown);
+
+        if (! preg_match('/^##\s+(?:perguntas frequentes|preguntas frecuentes|frequently asked questions|faq)\s*$/mi', $markdown, $heading, PREG_OFFSET_CAPTURE)) {
+            return [];
+        }
+
+        $section = substr($markdown, $heading[0][1] + strlen($heading[0][0]));
+        $section = preg_split('/^##\s/m', $section)[0];
+
+        $faq = [];
+
+        foreach (preg_split('/^###\s+/m', $section) as $index => $block) {
+            if ($index === 0) {
+                continue;
+            }
+
+            [$question, $answer] = array_pad(explode("\n", trim($block), 2), 2, '');
+            $answer = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) Str::markdown($answer)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+
+            if ($question !== '' && $answer !== '') {
+                $faq[] = ['question' => trim($question), 'answer' => $answer];
+            }
+        }
+
+        return $faq;
     }
 
     /**

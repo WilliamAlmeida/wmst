@@ -15,6 +15,7 @@ use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\CompanyController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\LegalController;
+use App\Http\Controllers\Public\LlmsTxtController;
 use App\Http\Controllers\Public\LocalSeoController;
 use App\Http\Controllers\Public\ProductsController;
 use App\Http\Controllers\Public\ServicesController;
@@ -75,6 +76,7 @@ Route::get(LocalSeoController::LORENA_PATH, [LocalSeoController::class, 'lorena'
     ->name('local.lorena');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/llms.txt', LlmsTxtController::class)->name('llms-txt');
 
 Route::post('/trial-signups', [TrialSignupController::class, 'store'])
     ->defaults('locale', 'pt_BR')

@@ -19,6 +19,7 @@ import { computed, ref } from 'vue';
 import CaseHighlight from '@/components/public/CaseHighlight.vue';
 import FeatureCard from '@/components/public/FeatureCard.vue';
 import ParticleNetworkBg from '@/components/public/hero/ParticleNetworkBg.vue';
+import JsonLd from '@/components/public/JsonLd.vue';
 import ProductCard from '@/components/public/ProductCard.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import ScanFrame from '@/components/public/ScanFrame.vue';
@@ -250,10 +251,8 @@ const websiteSchema = JSON.stringify({
         <meta property="og:site_name" content="WMST" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" :content="ogImage" />
-        <component :is="'script'" type="application/ld+json" v-html="organizationSchema" />
-        <component :is="'script'" type="application/ld+json" v-html="websiteSchema" />
-        <component :is="'script'" type="application/ld+json" v-html="serviceSchema" />
     </Head>
+    <JsonLd :schemas="[organizationSchema, websiteSchema, serviceSchema]" />
 
     <!-- HERO -->
     <section class="relative overflow-hidden bg-brand-radial">

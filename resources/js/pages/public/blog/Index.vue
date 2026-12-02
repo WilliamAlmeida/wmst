@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { Search, Tag as TagIcon, Clock, ArrowRight, Sparkles } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
 import PostCoverFallback from '@/components/public/hero/PostCoverFallback.vue';
+import JsonLd from '@/components/public/JsonLd.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import SectionHeading from '@/components/public/SectionHeading.vue';
 import { useSeo } from '@/composables/useSeo';
@@ -133,8 +134,8 @@ const ogImage = defaultOgImage();
         <meta property="og:site_name" content="WMST" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" :content="ogImage" />
-        <component :is="'script'" type="application/ld+json" v-html="blogSchema" />
     </Head>
+    <JsonLd :schemas="[blogSchema]" />
 
     <!-- HERO -->
     <section class="relative overflow-hidden bg-brand-radial">

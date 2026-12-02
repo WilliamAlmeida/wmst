@@ -4,6 +4,7 @@ import { Clock, Calendar, ArrowLeft, ArrowRight, Share2, Sparkles, MessageCircle
 import { computed, onMounted, ref } from 'vue';
 import AnimatedHeroBg from '@/components/public/hero/AnimatedHeroBg.vue';
 import PostCoverFallback from '@/components/public/hero/PostCoverFallback.vue';
+import JsonLd from '@/components/public/JsonLd.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import { useSeo } from '@/composables/useSeo';
 import { useTextToSpeech } from '@/composables/useTextToSpeech';
@@ -32,7 +33,8 @@ interface Post {
     published_at_human: string | null;
     category?: { id: number; name: string; slug: string } | null;
     tags?: Array<{ id: number; name: string; slug: string }>;
-    author?: { id: number; name: string } | null;
+    author?: { id: number; name: string; job_title?: string | null; bio?: string | null } | null;
+    faq?: Array<{ question: string; answer: string }>;
 }
 
 interface RelatedPost {
@@ -64,6 +66,7 @@ const pageDescription = computed(() => props.post.seo_description || props.post.
 
 const { siteUrl, absoluteImage } = useSeo();
 const ogImage = computed(() => absoluteImage(props.post.featured_image_url));
+const homeUrlRoot = `${siteUrl()}/`;
 const homeUrl = props.locale === 'pt_BR' ? `${siteUrl()}/` : `${siteUrl()}/${props.locale}`;
 
 const articleSchema = JSON.stringify({
@@ -73,7 +76,15 @@ const articleSchema = JSON.stringify({
     image: [ogImage.value],
     datePublished: props.post.published_at,
     dateModified: props.post.published_at,
-    author: { '@type': 'Person', name: props.post.author?.name ?? 'WMST' },
+    author: props.post.author
+        ? {
+              '@type': 'Person',
+              name: props.post.author.name,
+              ...(props.post.author.job_title ? { jobTitle: props.post.author.job_title } : {}),
+              ...(props.post.author.bio ? { description: props.post.author.bio } : {}),
+              worksFor: { '@type': 'Organization', name: 'WMST', url: homeUrlRoot },
+          }
+        : { '@type': 'Organization', name: 'WMST', url: homeUrlRoot },
     publisher: {
         '@type': 'Organization',
         name: 'WMST',
@@ -81,6 +92,16 @@ const articleSchema = JSON.stringify({
     },
     description: pageDescription.value,
     mainEntityOfPage: { '@type': 'WebPage', '@id': props.canonicalUrl },
+});
+
+const faqSchema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: (props.post.faq ?? []).map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
 });
 
 const breadcrumbSchema = JSON.stringify({
@@ -203,9 +224,8 @@ const share = async (): Promise<void> => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" :content="ogImage" />
         <meta v-if="post.published_at" property="article:published_time" :content="post.published_at" />
-        <component :is="'script'" type="application/ld+json" v-html="articleSchema" />
-        <component :is="'script'" type="application/ld+json" v-html="breadcrumbSchema" />
     </Head>
+    <JsonLd :schemas="[articleSchema, breadcrumbSchema, post.faq?.length ? faqSchema : null]" />
 
     <!-- PREVIEW BANNER -->
     <div
@@ -301,7 +321,7 @@ const share = async (): Promise<void> => {
     <!-- BODY + SIDEBAR -->
     <section class="bg-white py-12 md:py-16">
         <div class="mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-[1fr_280px] md:px-8">
-            <article class="prose prose-zinc max-w-none prose-headings:font-display prose-headings:text-zinc-900 prose-h2:text-2xl prose-h3:text-xl prose-a:text-[color:var(--color-brand)] prose-a:no-underline hover:prose-a:underline prose-img:rounded-2xl prose-img:shadow-lg prose-pre:rounded-xl prose-pre:bg-zinc-900 prose-blockquote:border-l-4 prose-blockquote:border-[color:var(--color-brand)] prose-blockquote:not-italic prose-blockquote:bg-zinc-50 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg [&_ul:has(>li>input[type=checkbox])]:ps-0 [&_li:has(>input[type=checkbox])]:list-none [&_li:has(>input[type=checkbox])]:ps-0 [&_li>input[type=checkbox]]:me-2 [&_li>input[type=checkbox]]:align-middle [&_li>input[type=checkbox]]:accent-[color:var(--color-brand)]" v-html="post.content_html" />
+            <article class="prose prose-zinc max-w-none prose-headings:font-display prose-headings:text-zinc-900 prose-h2:text-2xl prose-h3:text-xl prose-a:text-[color:var(--color-brand)] prose-a:no-underline hover:prose-a:underline prose-img:rounded-2xl prose-img:shadow-lg prose-pre:rounded-xl prose-pre:bg-zinc-900 prose-blockquote:border-l-4 prose-blockquote:border-[color:var(--color-brand)] prose-blockquote:not-italic prose-blockquote:bg-zinc-50 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none [&_ul:has(>li>input[type=checkbox])]:ps-0 [&_li:has(>input[type=checkbox])]:list-none [&_li:has(>input[type=checkbox])]:ps-0 [&_li>input[type=checkbox]]:me-2 [&_li>input[type=checkbox]]:align-middle [&_li>input[type=checkbox]]:accent-[color:var(--color-brand)]" v-html="post.content_html" />
 
             <aside class="space-y-6 md:sticky md:top-24 md:self-start">
                 <section v-if="post.toc.length > 0" class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
@@ -363,7 +383,8 @@ const share = async (): Promise<void> => {
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wide text-zinc-500">Autor</p>
                     <p class="mt-1 font-display text-xl font-semibold text-zinc-900">{{ post.author.name }}</p>
-                    <p class="mt-2 text-sm text-zinc-600">Especialista da WMST em IA aplicada e automação de processos.</p>
+                    <p v-if="post.author.job_title" class="mt-0.5 text-sm font-medium text-[color:var(--color-brand)]">{{ post.author.job_title }}</p>
+                    <p class="mt-2 text-sm text-zinc-600">{{ post.author.bio || 'Especialista da WMST em sistemas sob medida, IA aplicada e automação de processos.' }}</p>
                 </div>
             </div>
         </div>

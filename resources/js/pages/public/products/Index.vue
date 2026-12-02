@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-vue-next';
+import JsonLd from '@/components/public/JsonLd.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import ScanFrame from '@/components/public/ScanFrame.vue';
 import SectionHeading from '@/components/public/SectionHeading.vue';
@@ -74,8 +75,8 @@ const ogImage = defaultOgImage();
         <meta property="og:site_name" content="WMST" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" :content="ogImage" />
-        <component :is="'script'" type="application/ld+json" v-html="softwareSchema" />
     </Head>
+    <JsonLd :schemas="[softwareSchema]" />
 
     <!-- HERO -->
     <section class="relative overflow-hidden bg-brand-radial">

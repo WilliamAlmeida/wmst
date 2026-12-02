@@ -2,6 +2,7 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { Zap, ShieldCheck, Heart, Sparkles, MessageCircle, ArrowRight, MapPin, Mail, Phone, Clock } from 'lucide-vue-next';
 import { computed } from 'vue';
+import JsonLd from '@/components/public/JsonLd.vue';
 import Reveal from '@/components/public/Reveal.vue';
 import SectionHeading from '@/components/public/SectionHeading.vue';
 import StatTile from '@/components/public/StatTile.vue';
@@ -115,8 +116,8 @@ const orgSchema = computed(() => JSON.stringify({
         <meta property="og:title" :content="copy.title" />
         <meta property="og:description" :content="copy.description" />
         <meta property="og:url" :content="canonicalUrl" />
-        <component :is="'script'" type="application/ld+json" v-html="orgSchema" />
     </Head>
+    <JsonLd :schemas="[orgSchema]" />
 
     <!-- HERO -->
         <section class="relative overflow-hidden bg-hero-dark py-24 text-white">

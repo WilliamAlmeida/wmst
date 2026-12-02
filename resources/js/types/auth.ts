@@ -4,6 +4,8 @@ export type User = {
     email: string;
     avatar?: string;
     email_verified_at: string | null;
+    job_title?: string | null;
+    bio?: string | null;
     created_at: string;
     updated_at: string;
     [key: string]: unknown;
