@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-vue-next';
+import { Clock, Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-vue-next';
 import BrandMark from './BrandMark.vue';
 
 defineProps<{
@@ -74,6 +74,10 @@ const year = new Date().getFullYear();
                     </li>
                     <li class="flex items-center gap-2">
                         <MapPin class="h-4 w-4 text-brand-2" />
+                        <Link href="/desenvolvimento-de-sistemas-lorena-vale-do-paraiba" class="hover:text-white">Lorena/SP · Vale do Paraíba</Link>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <Clock class="h-4 w-4 text-brand-2" />
                         <span>Seg a Sex — 8h às 18h</span>
                     </li>
                 </ul>

@@ -34,6 +34,15 @@ class SitemapController extends Controller
             $urls[] = $this->buildLocalizedEntry($entry['path'], $now, $entry['changefreq'], $entry['priority'], $locales);
         }
 
+        // Landing de SEO local: só existe em pt_BR, então não leva alternates de idioma.
+        $urls[] = [
+            'loc' => url(LocalSeoController::LORENA_PATH),
+            'lastmod' => $now,
+            'changefreq' => 'monthly',
+            'priority' => '0.8',
+            'alternates' => [],
+        ];
+
         foreach (SiteCatalog::products() as $product) {
             $urls[] = $this->buildLocalizedEntry('/produtos/'.$product['slug'], $now, 'monthly', '0.85', $locales);
         }

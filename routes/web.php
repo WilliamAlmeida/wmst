@@ -15,6 +15,7 @@ use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\CompanyController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\LegalController;
+use App\Http\Controllers\Public\LocalSeoController;
 use App\Http\Controllers\Public\ProductsController;
 use App\Http\Controllers\Public\ServicesController;
 use App\Http\Controllers\Public\SitemapController;
@@ -69,6 +70,9 @@ Route::get('/politica-de-privacidade', [LegalController::class, 'privacy'])
 Route::get('/termos-de-uso', [LegalController::class, 'terms'])
     ->defaults('locale', 'pt_BR')
     ->name('legal.terms');
+
+Route::get(LocalSeoController::LORENA_PATH, [LocalSeoController::class, 'lorena'])
+    ->name('local.lorena');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
