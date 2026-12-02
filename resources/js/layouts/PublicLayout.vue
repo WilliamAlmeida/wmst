@@ -24,7 +24,7 @@ const whatsappUrl = 'https://wa.me/5512982184879?text=Ol%C3%A1%2C%20gostaria%20d
 <template>
     <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
         <link rel="dns-prefetch" href="https://wa.me" />
         <link
             rel="stylesheet"

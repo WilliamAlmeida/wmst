@@ -13,7 +13,9 @@ const isMetaPixelReady = (): boolean => {
 };
 
 const cleanParams = (params: MetaPixelParams): Record<string, string | number | boolean | null> => {
-    return Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined));
+    return Object.fromEntries(
+        Object.entries(params).filter((entry): entry is [string, string | number | boolean | null] => entry[1] !== undefined),
+    );
 };
 
 export const trackMetaEvent = (eventName: MetaPixelStandardEvent, params: MetaPixelParams = {}): void => {
