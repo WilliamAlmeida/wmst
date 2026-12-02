@@ -106,7 +106,19 @@ class SiteCatalog
                 'logo' => '/images/logotipo-iboxdelivery.jpg',
                 'cover' => '/images/logotipo-iboxdelivery.jpg',
                 'whatsapp' => $whatsappBase.rawurlencode('Olá, quero conhecer o iBox Delivery!'),
+                'seoTitle' => self::pick($locale, [
+                    'pt_BR' => 'iBox Delivery: sistema de delivery próprio, mesas e comandas | WMST',
+                    'es' => 'iBox Delivery: sistema de delivery propio, mesas y comandas | WMST',
+                    'en' => 'iBox Delivery: own delivery system, tables and order tabs | WMST',
+                ]),
+                'seoDescription' => self::pick($locale, [
+                    'pt_BR' => 'Venda direto, sem depender só de marketplace: cardápio digital, pedidos pelo WhatsApp, mesas e comandas num painel só. Cardápio importado por IA em menos de 1 minuto.',
+                    'es' => 'Vende directo, sin depender solo de marketplaces: menú digital, pedidos por WhatsApp, mesas y comandas en un solo panel. Menú importado por IA en menos de 1 minuto.',
+                    'en' => 'Sell direct without relying only on marketplaces: digital menu, WhatsApp orders, tables and order tabs in one panel. Menu imported by AI in under 1 minute.',
+                ]),
                 'features' => [
+                    ['icon' => 'Sparkles', 'title' => self::pick($locale, ['pt_BR' => 'Cardápio importado por IA', 'es' => 'Menú importado por IA', 'en' => 'AI menu import']), 'description' => self::pick($locale, ['pt_BR' => 'Um agente de IA monta seu cardápio em menos de 1 minuto, sem cadastrar item por item.', 'es' => 'Un agente de IA arma tu menú en menos de 1 minuto, sin cargar ítem por ítem.', 'en' => 'An AI agent builds your menu in under 1 minute, no item-by-item setup.'])],
+                    ['icon' => 'UtensilsCrossed', 'title' => self::pick($locale, ['pt_BR' => 'Controle de mesas e comandas', 'es' => 'Control de mesas y comandas', 'en' => 'Tables and order tabs']), 'description' => self::pick($locale, ['pt_BR' => 'Gestão do salão e módulo de comandas no mesmo painel do delivery.', 'es' => 'Gestión del salón y módulo de comandas en el mismo panel del delivery.', 'en' => 'Dining room management and order tabs in the same panel as delivery.'])],
                     ['icon' => 'Smartphone', 'title' => self::pick($locale, ['pt_BR' => 'Apps nativos iOS e Android', 'es' => 'Apps nativas iOS y Android', 'en' => 'Native iOS and Android apps']), 'description' => self::pick($locale, ['pt_BR' => 'App publicado na Apple Store e Google Play, com push notifications e experiencia mobile-first.', 'es' => 'App publicada en Apple Store y Google Play, con push notifications y experiencia mobile-first.', 'en' => 'App live on Apple Store and Google Play, with push notifications and mobile-first experience.'])],
                     ['icon' => 'LayoutGrid', 'title' => self::pick($locale, ['pt_BR' => 'Multi-categoria', 'es' => 'Multi-categoria', 'en' => 'Multi-category']), 'description' => self::pick($locale, ['pt_BR' => 'Restaurantes, mercados, pet shops, bebidas, sorvetes, farmacias e qualquer outro segmento de delivery.', 'es' => 'Restaurantes, mercados, pet shops, bebidas, helados, farmacias y cualquier otro segmento de delivery.', 'en' => 'Restaurants, supermarkets, pet shops, beverages, ice cream, pharmacies and any other delivery segment.'])],
                     ['icon' => 'Bike', 'title' => self::pick($locale, ['pt_BR' => 'App e painel para motoboys', 'es' => 'App y panel para mensajeros', 'en' => 'Courier app and dashboard']), 'description' => self::pick($locale, ['pt_BR' => 'Roteirização otimizada, rastreio em tempo real e gestao de comissoes.', 'es' => 'Ruteo optimizado, rastreo en tiempo real y gestion de comisiones.', 'en' => 'Optimized routing, live tracking and commission management.'])],
@@ -129,9 +141,9 @@ class SiteCatalog
                 ],
                 'integrations' => ['Pix', 'Cartao de credito/debito', 'Mapbox', 'WhatsApp', 'Push Notifications', 'Apple Pay', 'Google Pay'],
                 'pricingNote' => self::pick($locale, [
-                    'pt_BR' => 'Modelo white-label ou marketplace. Planos sob consulta conforme volume de pedidos.',
-                    'es' => 'Modelo white-label o marketplace. Planes bajo consulta segun volumen de pedidos.',
-                    'en' => 'White-label or marketplace model. Pricing on request based on order volume.',
+                    'pt_BR' => 'Comece a vender pela plataforma iBox; white-label com a sua marca é opcional. Planos sob consulta conforme volume de pedidos.',
+                    'es' => 'Empieza a vender por la plataforma iBox; white-label con tu marca es opcional. Planes bajo consulta según volumen de pedidos.',
+                    'en' => 'Start selling on the iBox platform; white-label with your own brand is optional. Pricing on request based on order volume.',
                 ]),
                 'process' => [
                     ['title' => self::pick($locale, ['pt_BR' => 'Cadastro e personalização', 'es' => 'Registro y personalizacion', 'en' => 'Sign-up and personalization']), 'description' => self::pick($locale, ['pt_BR' => 'Configuramos sua marca, categorias, taxas e regiao de entrega.', 'es' => 'Configuramos tu marca, categorias, tasas y region de entrega.', 'en' => 'We set up your brand, categories, fees and delivery area.'])],

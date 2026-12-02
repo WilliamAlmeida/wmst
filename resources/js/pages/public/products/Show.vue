@@ -37,6 +37,8 @@ interface Product {
     useCases?: string[];
     integrations?: string[];
     pricingNote?: string;
+    seoTitle?: string;
+    seoDescription?: string;
 }
 
 interface RelatedProduct {
@@ -145,20 +147,24 @@ const breadcrumbSchema = computed(() =>
 
 // Usa o banner social padrão (1200x630) em vez do logo quadrado: renderiza
 // corretamente em cards large-image do X/Facebook/WhatsApp.
+// Título/descrição dedicados ao Google quando o produto define; senão, o padrão.
+const metaTitle = computed(() => props.product.seoTitle ?? `${props.product.name} - WMST`);
+const metaDescription = computed(() => props.product.seoDescription ?? props.product.tagline);
+
 const { defaultOgImage } = useSeo();
 const ogImage = defaultOgImage();
 </script>
 
 <template>
-    <Head :title="`${product.name} - WMST`">
-        <meta name="description" :content="product.tagline" />
+    <Head :title="metaTitle">
+        <meta name="description" :content="metaDescription" />
         <link rel="canonical" :href="canonicalUrl" />
         <link rel="alternate" hreflang="pt-BR" :href="alternateUrls.pt_BR" />
         <link rel="alternate" hreflang="es" :href="alternateUrls.es" />
         <link rel="alternate" hreflang="en" :href="alternateUrls.en" />
         <link rel="alternate" hreflang="x-default" :href="alternateUrls.pt_BR" />
-        <meta property="og:title" :content="`${product.name} - WMST`" />
-        <meta property="og:description" :content="product.tagline" />
+        <meta property="og:title" :content="metaTitle" />
+        <meta property="og:description" :content="metaDescription" />
         <meta property="og:url" :content="canonicalUrl" />
         <meta property="og:type" content="website" />
         <meta property="og:image" :content="ogImage" />

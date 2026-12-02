@@ -22,6 +22,24 @@ it('shows the ibox-delivery product page', function () {
         ->assertSee('ibox-delivery', false);
 });
 
+it('exposes dedicated seo copy and up-to-date features for ibox-delivery', function () {
+    get('/produtos/ibox-delivery')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('product.seoTitle', 'iBox Delivery: sistema de delivery próprio, mesas e comandas | WMST')
+            ->where('product.seoDescription', fn (string $description) => str_contains($description, 'mesas e comandas'))
+            ->where('product.features.0.title', 'Cardápio importado por IA')
+            ->where('product.features.1.title', 'Controle de mesas e comandas')
+            ->where('product.pricingNote', fn (string $note) => str_contains($note, 'white-label com a sua marca é opcional'))
+        );
+});
+
+it('falls back to the default title when a product has no seo copy', function () {
+    get('/produtos/conecta')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->missing('product.seoTitle'));
+});
+
 it('shows the conecta product page', function () {
     get('/produtos/conecta')
         ->assertOk()

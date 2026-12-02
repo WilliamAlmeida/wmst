@@ -4,6 +4,7 @@ import { X, Sparkles, CheckCircle2 } from 'lucide-vue-next';
 import { onMounted, ref, watch } from 'vue';
 import TrialSignupController from '@/actions/App/Http/Controllers/Public/TrialSignupController';
 import { vSpotlight } from '@/directives/spotlight';
+import { trackGaEvent } from '@/lib/analytics';
 import { trackMetaEvent } from '@/lib/metaPixel';
 import { maskBrazilPhone } from '@/lib/phone';
 
@@ -55,6 +56,12 @@ watch(
             trackMetaEvent('Lead', {
                 lead_type: 'trial_signup',
                 agent_slug: trialForm.ai_agent_slug || 'auto',
+                product_interest: trialForm.product,
+                source: 'trial_modal',
+            });
+
+            trackGaEvent('generate_lead', {
+                lead_type: 'trial_signup',
                 product_interest: trialForm.product,
                 source: 'trial_modal',
             });

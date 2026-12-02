@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
+import { registerContactClickTracking } from '@/lib/analytics';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -44,6 +45,9 @@ createInertiaApp({
 if (typeof window !== 'undefined') {
     // Define light/dark no carregamento.
     initializeTheme();
+
+    // Conversões no GA4: cliques em WhatsApp/telefone/e-mail viram evento "contact".
+    registerContactClickTracking();
 
     // PWA: registra o service worker (só em produção, para não conflitar com o HMR do Vite).
     if (import.meta.env.PROD && 'serviceWorker' in navigator) {
