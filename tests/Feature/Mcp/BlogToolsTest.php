@@ -1,10 +1,13 @@
 <?php
 
+use App\Mcp\Servers\BlogServer;
 use App\Mcp\Tools\CreateBlogPost;
 use App\Mcp\Tools\DeleteBlogPost;
 use App\Mcp\Tools\GetBlogPost;
 use App\Mcp\Tools\ListBlogPosts;
+use App\Mcp\Tools\ListBlogTaxonomies;
 use App\Mcp\Tools\UpdateBlogPost;
+use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\User;
 use Laravel\Mcp\Request;
@@ -81,4 +84,12 @@ test('delete tool removes a post', function () {
     (new DeleteBlogPost)->handle(new Request(['id' => $post->id]));
 
     expect(BlogPost::whereKey($post->id)->exists())->toBeFalse();
+});
+
+test('taxonomies tool lists categories and tags through the server', function () {
+    BlogCategory::query()->create(['locale' => 'pt_BR', 'name' => 'Desenvolvimento', 'slug' => 'desenvolvimento']);
+
+    BlogServer::tool(ListBlogTaxonomies::class, ['locale' => 'pt_BR'])
+        ->assertOk()
+        ->assertSee('Desenvolvimento');
 });
