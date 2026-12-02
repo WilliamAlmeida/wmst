@@ -46,3 +46,23 @@ it('keeps portuguese accents in service and product copy', function () {
 
     expect($agenda['tagline'])->toContain('gestão de clínicas');
 });
+
+it('shows only real portfolio cases, keeping confidential clients anonymous', function () {
+    get('/cases')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->has('cases', 4)
+            ->where('cases.0.slug', 'zcops-seguranca-privada-eventos')
+            ->where('cases.0.link', 'https://zcops.com.br')
+            ->where('cases.1.slug', 'wbco-erp-fiscal-financeiro')
+            ->where('cases.2.link', null)
+            ->where('cases.3.link', null));
+
+    $serialized = json_encode(SiteCatalog::cases('pt_BR'), JSON_UNESCAPED_UNICODE);
+
+    expect($serialized)
+        ->not->toContain('300%')
+        ->not->toContain('ROI de 500%')
+        ->not->toContain('MAPA')
+        ->not->toContain('vacina');
+});

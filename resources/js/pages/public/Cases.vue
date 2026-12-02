@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { TrendingUp, Clock, Target, ArrowRight, MessageCircle, CheckCircle2 } from 'lucide-vue-next';
+import { TrendingUp, Clock, Target, ArrowRight, MessageCircle, CheckCircle2, ShieldCheck, FileText, Landmark, Map as MapIcon, ExternalLink } from 'lucide-vue-next';
 import { computed } from 'vue';
 import Reveal from '@/components/public/Reveal.vue';
 import SectionHeading from '@/components/public/SectionHeading.vue';
@@ -17,6 +17,7 @@ interface CaseStudy {
     solution: string;
     result: string;
     tags: string[];
+    link?: string | null;
 }
 
 interface Testimonial { name: string; role: string; company: string; testimonial: string; }
@@ -29,20 +30,21 @@ const props = defineProps<{
     alternateUrls: Record<string, string>;
 }>();
 
-const iconMap: Record<string, unknown> = { TrendingUp, Clock, Target };
+const iconMap: Record<string, unknown> = { TrendingUp, Clock, Target, ShieldCheck, FileText, Landmark, Map: MapIcon };
 
 const copy = computed(() => {
     const map = {
         pt_BR: {
-            title: 'Cases de sucesso WMST | Resultados reais com automação e IA',
-            description: 'Veja resultados reais de clientes WMST: aumento de conversões, redução de no-show e ROI de ate 500% com automações e produtos sob medida.',
+            title: 'Cases WMST | Sistemas reais para segurança privada, contabilidade e entidades',
+            description: 'Conheça sistemas reais desenvolvidos pela WMST para empresas de São Paulo: controle de eventos de segurança privada, ERP fiscal para contabilidade e ERPs para entidades.',
             eyebrow: 'Cases de sucesso',
             heading: 'Resultados reais que',
             highlight: 'falam por nós',
-            description2: 'Selecionamos cases que mostram o impacto direto das nossas soluções em diferentes setores.',
+            description2: 'Sistemas que desenvolvemos, assumimos e modernizamos para empresas de nichos diferentes, todos em uso em São Paulo.',
             challenge: 'Desafio',
             solution: 'Solução',
             result: 'Resultado',
+            visitClient: 'Conhecer o cliente',
             testimonialsTitle: 'O que dizem',
             testimonialsHighlight: 'nossos clientes',
             ctaTitle: 'Quer ser nosso próximo case?',
@@ -53,15 +55,16 @@ const copy = computed(() => {
             whatsapp: 'https://wa.me/5512982184879?text=Olá, vi os cases da WMST e quero conversar',
         },
         es: {
-            title: 'Casos de exito WMST | Resultados reales con automatizacion e IA',
-            description: 'Mira resultados reales de clientes WMST: aumento de conversiones, reduccion de no-show y ROI hasta 500% con automatizaciones y productos a medida.',
+            title: 'Casos WMST | Sistemas reales para seguridad privada, contabilidad y entidades',
+            description: 'Conoce sistemas reales desarrollados por WMST para empresas de São Paulo: control de eventos de seguridad privada, ERP fiscal para contabilidad y ERPs para entidades.',
             eyebrow: 'Casos de exito',
             heading: 'Resultados reales que',
             highlight: 'hablan por nosotros',
-            description2: 'Seleccionamos casos que muestran el impacto directo de nuestras soluciones en diferentes sectores.',
+            description2: 'Sistemas que desarrollamos, asumimos y modernizamos para empresas de distintos nichos, todos en uso en São Paulo.',
             challenge: 'Desafio',
             solution: 'Solucion',
             result: 'Resultado',
+            visitClient: 'Conocer al cliente',
             testimonialsTitle: 'Lo que dicen',
             testimonialsHighlight: 'nuestros clientes',
             ctaTitle: 'Quieres ser nuestro proximo caso?',
@@ -72,15 +75,16 @@ const copy = computed(() => {
             whatsapp: 'https://wa.me/5512982184879?text=Hola, vi los casos de WMST y quiero conversar',
         },
         en: {
-            title: 'WMST success stories | Real results with automation and AI',
-            description: 'See real results from WMST clients: more conversions, fewer no-shows and up to 500% ROI with automation and custom products.',
+            title: 'WMST case studies | Real systems for security, accounting and associations',
+            description: 'Real systems built by WMST for São Paulo companies: event control for private security, a fiscal ERP for accounting and ERPs for trade associations.',
             eyebrow: 'Success stories',
             heading: 'Real results that',
             highlight: 'speak for us',
-            description2: 'We picked cases that show the direct impact of our solutions across different industries.',
+            description2: 'Systems we built, took over and modernized for companies in different niches, all in use in São Paulo.',
             challenge: 'Challenge',
             solution: 'Solution',
             result: 'Result',
+            visitClient: 'Visit the client',
             testimonialsTitle: 'What our',
             testimonialsHighlight: 'clients say',
             ctaTitle: 'Want to be our next case study?',
@@ -170,6 +174,15 @@ const itemListSchema = computed(() => JSON.stringify({
                                             <p class="mt-1.5 text-sm font-medium leading-relaxed text-zinc-800">{{ c.result }}</p>
                                         </div>
                                     </div>
+                                    <a
+                                        v-if="c.link"
+                                        :href="c.link"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                                    >
+                                        {{ copy.visitClient }} <ExternalLink class="h-3.5 w-3.5" />
+                                    </a>
                                 </div>
                             </div>
                         </article>
