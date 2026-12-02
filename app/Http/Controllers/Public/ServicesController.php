@@ -22,6 +22,7 @@ class ServicesController extends Controller
         return Inertia::render('public/services/Index', [
             'locale' => $activeLocale,
             'services' => $services,
+            'groups' => SiteCatalog::SERVICE_GROUPS,
             'canonicalUrl' => $activeLocale === 'pt_BR' ? url('/solucoes') : url('/'.$activeLocale.'/solucoes'),
             'alternateUrls' => [
                 'pt_BR' => url('/solucoes'),
@@ -44,17 +45,22 @@ class ServicesController extends Controller
             throw new NotFoundHttpException;
         }
 
-        $related = array_values(array_filter(
+        $others = array_values(array_filter(
             SiteCatalog::services($activeLocale),
             fn (array $s): bool => $s['slug'] !== $resolvedSlug,
         ));
+
+        $related = [
+            ...array_filter($others, fn (array $s): bool => $s['group'] === $service['group']),
+            ...array_filter($others, fn (array $s): bool => $s['group'] !== $service['group']),
+        ];
 
         $path = '/solucoes/'.$resolvedSlug;
 
         return Inertia::render('public/services/Show', [
             'locale' => $activeLocale,
             'service' => $service,
-            'related' => array_slice($related, 0, 3),
+            'related' => array_slice(array_values($related), 0, 3),
             'canonicalUrl' => $activeLocale === 'pt_BR' ? url($path) : url('/'.$activeLocale.$path),
             'alternateUrls' => [
                 'pt_BR' => url($path),

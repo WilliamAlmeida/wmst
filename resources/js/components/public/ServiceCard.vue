@@ -1,17 +1,23 @@
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
 import { ArrowRight } from 'lucide-vue-next';
 import type { Component } from 'vue';
 import { vSpotlight } from '@/directives/spotlight';
 
-defineProps<{
-    icon: Component;
-    title: string;
-    highlight: string;
-    description: string;
-    badge: string;
-    ctaLabel: string;
-    ctaUrl: string;
-}>();
+withDefaults(
+    defineProps<{
+        icon: Component;
+        title: string;
+        highlight: string;
+        description: string;
+        badge: string;
+        ctaLabel: string;
+        ctaUrl: string;
+        /** Quando true, o CTA é um link interno (Inertia) e não abre nova aba. */
+        internal?: boolean;
+    }>(),
+    { internal: false },
+);
 </script>
 
 <template>
@@ -25,7 +31,16 @@ defineProps<{
         <span class="mt-4 inline-flex w-fit rounded-md border border-brand/15 bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
             {{ badge }}
         </span>
+        <Link
+            v-if="internal"
+            :href="ctaUrl"
+            class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-zinc-900 transition hover:text-[color:var(--color-brand)]"
+        >
+            {{ ctaLabel }}
+            <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </Link>
         <a
+            v-else
             :href="ctaUrl"
             target="_blank"
             rel="noopener noreferrer"

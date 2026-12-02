@@ -5,16 +5,15 @@ import {
     MessageCircle,
     Workflow,
     Shield,
-    Instagram,
-    Database,
-    Globe,
     Sparkles,
     ArrowRight,
     PlayCircle,
-    TrendingUp,
-    Clock,
-    Target,
+    ShieldCheck,
+    FileText,
+    Landmark,
+    Map as MapIcon,
 } from 'lucide-vue-next';
+import type { Component } from 'vue';
 import { computed, ref } from 'vue';
 
 import CaseHighlight from '@/components/public/CaseHighlight.vue';
@@ -32,6 +31,7 @@ import { useSeo } from '@/composables/useSeo';
 import { vSpotlight } from '@/directives/spotlight';
 import { vTilt } from '@/directives/tilt';
 import { trackMetaEvent } from '@/lib/metaPixel';
+import { serviceIcon } from '@/lib/serviceIcons';
 
 type Locale = 'pt_BR' | 'es' | 'en';
 
@@ -48,6 +48,8 @@ const props = defineProps<{
     blogUrls: Record<Locale, string>;
     activeAgents: AgentItem[];
     metrics: Array<{ label: string; value: string }>;
+    services: Array<{ slug: string; icon: string; title: string; highlight: string; description: string; badge: string }>;
+    cases: Array<{ slug: string; icon: string; metric: string; segment: string; title: string }>;
     whatsappBase: string;
     whatsappUrl: string;
 }>();
@@ -60,8 +62,6 @@ const trackHomeWhatsAppClick = (): void => {
         placement: 'home_hero',
     });
 };
-
-const wpp = (text: string): string => `${props.whatsappBase}${encodeURIComponent(text)}`;
 
 const copy = computed(() => {
     const map: Record<Locale, { eyebrow: string; titleA: string; titleB: string; subtitle: string; ctaTrial: string; ctaWhats: string; blog: string; metaTitle: string; metaDescription: string }> = {
@@ -110,10 +110,10 @@ const copy = computed(() => {
 });
 
 const features = [
-    { icon: Brain, title: 'IA Aplicada', highlight: '300% ROI medio', description: 'Inteligência Artificial focada em resolver problemas reais do seu negócio.' },
-    { icon: MessageCircle, title: 'Automação Total', highlight: '85% menos trabalho manual', description: 'WhatsApp, Telegram e Instagram conectados ao seu cliente 24/7.' },
-    { icon: Workflow, title: 'Processos Otimizados', highlight: '40h economizadas/semana', description: 'Fluxos inteligentes que eliminam gargalos operacionais.' },
-    { icon: Shield, title: 'Tecnologia Robusta', highlight: '99.9% uptime garantido', description: 'Arquitetura escalável, segura e pronta para crescer com você.' },
+    { icon: Brain, title: 'IA Aplicada', highlight: 'Resultado no seu processo, não só demonstração', description: 'Inteligência Artificial focada em resolver problemas reais do seu negócio.' },
+    { icon: MessageCircle, title: 'Automação Total', highlight: 'Atendimento 24 horas, todos os dias', description: 'WhatsApp, Telegram e Instagram conectados ao seu cliente 24/7.' },
+    { icon: Workflow, title: 'Processos Otimizados', highlight: 'Menos tarefa manual para a equipe', description: 'Fluxos inteligentes que eliminam gargalos operacionais.' },
+    { icon: Shield, title: 'Tecnologia Robusta', highlight: 'Sistemas em produção há anos', description: 'Arquitetura escalável, segura e pronta para crescer com você.' },
 ];
 
 const products = [
@@ -130,7 +130,7 @@ const products = [
     {
         name: 'IBOX Delivery',
         tagline: 'Pedidos, entrega e retenção para restaurantes',
-        description: 'Plataforma white-label de delivery: cardápio digital, app de motoboy, painel de gestão e integração com WhatsApp.',
+        description: 'Plataforma própria de delivery, mesas e comandas: cardápio digital, app de motoboy, painel de gestão e pedidos pelo WhatsApp. White-label com a sua marca é opcional.',
         logo: '/images/logotipo-iboxdelivery.jpg',
         bullets: ['Cardápio digital responsivo', 'App de motoboy nativo', 'Pagamentos integrados', 'Impressão Automática'],
         badge: 'Food-Tech',
@@ -159,20 +159,19 @@ const products = [
     }
 ];
 
-const services = [
-    { icon: MessageCircle, title: 'Automação WhatsApp Business', highlight: '300% mais conversões', description: 'Atendimento 24/7, qualificação de leads e vendas sem intervenção humana.', badge: 'WhatsApp API + IA + N8N', ctaLabel: 'Quero turbinar meu WhatsApp', message: 'Olá, gostaria de saber mais sobre a Automação WhatsApp Business' },
-    { icon: Instagram, title: 'Automação Instagram', highlight: '500% mais leads qualificados', description: 'Captura de leads, respostas inteligentes e engajamento automatizado.', badge: 'Instagram API + IA', ctaLabel: 'Quero impulsionar meu Instagram', message: 'Olá, gostaria de saber mais sobre a Automação Instagram' },
-    { icon: Workflow, title: 'Automação de Processos', highlight: '40h economizadas/semana', description: 'Aprovações automáticas, integrações e relatórios em tempo real.', badge: 'N8N + APIs + IA', ctaLabel: 'Quero automatizar meus processos', message: 'Olá, gostaria de saber mais sobre Automação de Processos Internos' },
-    { icon: Database, title: 'Integração de Sistemas Legados', highlight: 'Zero downtime', description: 'Conectamos sistemas antigos com novas tecnologias sem interromper operações.', badge: 'Laravel + REST + Microservicos', ctaLabel: 'Quero integrar meus sistemas', message: 'Olá, gostaria de saber mais sobre Integração de Sistemas' },
-    { icon: Brain, title: 'IA para Análise Preditiva', highlight: '85% de precisão em previsões', description: 'Insights automáticos, previsões precisas e decisões baseadas em dados.', badge: 'OpenAI / Claude / Gemini', ctaLabel: 'Quero prever meus resultados', message: 'Olá, gostaria de saber mais sobre IA para Análise Preditiva' },
-    { icon: Globe, title: 'Sistemas Web Sob Medida', highlight: '100% adequação ao negócio', description: 'Plataformas customizadas, dashboards e portais de cliente completos.', badge: 'Laravel + Inertia + Vue', ctaLabel: 'Quero um sistema sob medida', message: 'Olá, gostaria de saber mais sobre Sistemas Web Sob Medida' },
-];
+const servicesUrl = computed(() => (props.locale === 'pt_BR' ? '/solucoes' : `/${props.locale}/solucoes`));
+const casesUrl = computed(() => (props.locale === 'pt_BR' ? '/cases' : `/${props.locale}/cases`));
+const serviceUrl = (slug: string): string => `${servicesUrl.value}/${slug}`;
 
-const cases = [
-    { icon: TrendingUp, metric: '300%', title: 'Aumento em conversões', description: 'Chatbot IA qualifica leads e fecha vendas via WhatsApp.', client: 'E-commerce de Moda' },
-    { icon: Clock, metric: '85%', title: 'Redução no tempo de agendamentos', description: 'IA agenda consultas, envia lembretes e gerencia cancelamentos.', client: 'Clínica Médica' },
-    { icon: Target, metric: '500%', title: 'ROI em automações', description: 'Eliminação de 40h semanais de trabalho manual.', client: 'Empresa de Logística' },
-];
+const caseIcons: Record<string, Component> = { ShieldCheck, FileText, Landmark, Map: MapIcon };
+
+const cases = computed(() =>
+    props.cases.map((c) => {
+        const [title, client] = c.segment.split(' · ');
+
+        return { icon: caseIcons[c.icon] ?? Sparkles, metric: c.metric, title, client: client ?? '', description: c.title };
+    }),
+);
 
 const testimonials = [
     { name: 'Carlos Silva', role: 'CEO', company: 'TechStart Soluções', testimonial: 'A automação de WhatsApp da WMST revolucionou nosso atendimento. Vendemos 24/7 sem precisar de equipe gigante. Recuperamos o investimento em 2 meses!' },
@@ -387,17 +386,27 @@ const websiteSchema = JSON.stringify({
                 />
             </Reveal>
             <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <Reveal v-for="(s, i) in services" :key="s.title" :delay="i * 80">
+                <Reveal v-for="(s, i) in services" :key="s.slug" :delay="i * 80">
                     <ServiceCard
-                        :icon="s.icon"
+                        :icon="serviceIcon(s.icon)"
                         :title="s.title"
                         :highlight="s.highlight"
                         :description="s.description"
                         :badge="s.badge"
-                        :cta-label="s.ctaLabel"
-                        :cta-url="wpp(s.message)"
+                        cta-label="Conhecer a solução"
+                        :cta-url="serviceUrl(s.slug)"
+                        internal
                     />
                 </Reveal>
+            </div>
+            <div class="mt-10 text-center">
+                <Link
+                    :href="servicesUrl"
+                    class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:border-brand/40 hover:text-brand"
+                >
+                    Ver todas as soluções: mentoria, disparos, Instagram, IA e mais
+                    <ArrowRight class="h-4 w-4" />
+                </Link>
             </div>
         </div>
     </section>
@@ -410,13 +419,19 @@ const websiteSchema = JSON.stringify({
                     eyebrow="Cases de sucesso"
                     title="Resultados reais para "
                     highlight="clientes reais"
-                    description="Veja como nossas automações transformaram operações inteiras."
+                    description="Sistemas desenvolvidos pela WMST e usados no dia a dia de empresas de São Paulo."
                 />
             </Reveal>
             <div class="mt-12 grid gap-6 md:grid-cols-3">
-                <Reveal v-for="(c, i) in cases" :key="c.title" :delay="i * 100">
+                <Reveal v-for="(c, i) in cases" :key="c.description" :delay="i * 100">
                     <CaseHighlight v-bind="c" />
                 </Reveal>
+            </div>
+            <div class="mt-8 text-center">
+                <Link :href="casesUrl" class="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">
+                    Ver todos os cases
+                    <ArrowRight class="h-4 w-4" />
+                </Link>
             </div>
             <div class="mt-12 grid gap-6 md:grid-cols-3">
                 <Reveal v-for="(t, i) in testimonials" :key="t.name" :delay="i * 100">

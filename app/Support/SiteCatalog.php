@@ -5,6 +5,13 @@ namespace App\Support;
 class SiteCatalog
 {
     /**
+     * Grupos em que as soluções são exibidas, na ordem da página /solucoes.
+     *
+     * @var array<int, string>
+     */
+    public const SERVICE_GROUPS = ['presence', 'service', 'automation', 'systems', 'mentoring'];
+
+    /**
      * @return array<int, array<string, mixed>>
      */
     public static function products(string $locale = 'pt_BR'): array
@@ -215,30 +222,158 @@ class SiteCatalog
 
         return [
             [
-                'slug' => 'automacao-whatsapp',
-                'icon' => 'MessageCircle',
-                'title' => self::pick($locale, ['pt_BR' => 'Automação WhatsApp Business', 'es' => 'Automatizacion WhatsApp Business', 'en' => 'WhatsApp Business automation']),
-                'highlight' => self::pick($locale, ['pt_BR' => '300% mais conversões', 'es' => '300% mas conversiones', 'en' => '300% more conversions']),
+                'slug' => 'criacao-de-sites-e-landing-pages',
+                'icon' => 'LayoutTemplate',
+                'group' => 'presence',
+                'title' => self::pick($locale, ['pt_BR' => 'Criação de Sites e Landing Pages', 'es' => 'Creación de sitios web y landing pages', 'en' => 'Websites and landing pages']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Rápidos, otimizados para o Google e feitos para converter', 'es' => 'Rápidos, optimizados para Google y hechos para convertir', 'en' => 'Fast, search-friendly and built to convert']),
                 'description' => self::pick($locale, [
-                    'pt_BR' => 'Atendimento 24/7, qualificação de leads e vendas automatizadas com IA via WhatsApp Business API.',
-                    'es' => 'Atencion 24/7, calificacion de leads y ventas automatizadas con IA via WhatsApp Business API.',
-                    'en' => '24/7 support, lead qualification and AI-powered sales via WhatsApp Business API.',
+                    'pt_BR' => 'Sites institucionais e landing pages em código próprio, leves e com SEO técnico, integrados ao WhatsApp e às ferramentas de análise. Se você já tem um site em WordPress, Wix ou outro construtor, avaliamos e melhoramos o que existe.',
+                    'es' => 'Sitios institucionales y landing pages en código propio, livianos y con SEO técnico, integrados a WhatsApp y a las herramientas de análisis. Si ya tienes un sitio en WordPress, Wix u otro constructor, lo evaluamos y lo mejoramos.',
+                    'en' => 'Company websites and landing pages built in custom code, lightweight and with technical SEO, integrated with WhatsApp and analytics. If you already have a WordPress, Wix or other builder site, we review and improve it.',
                 ]),
-                'badge' => 'WhatsApp API + IA + N8N',
-                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre a Automação WhatsApp Business'),
+                'badge' => self::pick($locale, ['pt_BR' => 'Código próprio + SEO', 'es' => 'Código propio + SEO', 'en' => 'Custom code + SEO']),
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de um orçamento de site ou landing page'),
                 'deliverables' => [
-                    self::pick($locale, ['pt_BR' => 'Setup e verificação da Cloud API', 'es' => 'Setup y verificacion de Cloud API', 'en' => 'Cloud API setup and verification']),
-                    self::pick($locale, ['pt_BR' => 'Chatbot com IA conectado ao seu CRM', 'es' => 'Chatbot con IA conectado a tu CRM', 'en' => 'AI chatbot connected to your CRM']),
-                    self::pick($locale, ['pt_BR' => 'Funis de qualificação e vendas', 'es' => 'Funnels de calificacion y ventas', 'en' => 'Qualification and sales funnels']),
-                    self::pick($locale, ['pt_BR' => 'Painel de métricas em tempo real', 'es' => 'Panel de metricas en tiempo real', 'en' => 'Real-time metrics dashboard']),
+                    self::pick($locale, ['pt_BR' => 'Layout exclusivo, responsivo e alinhado à sua marca', 'es' => 'Diseño exclusivo, responsivo y alineado a tu marca', 'en' => 'Exclusive, responsive layout aligned with your brand']),
+                    self::pick($locale, ['pt_BR' => 'SEO técnico: velocidade, dados estruturados e sitemap', 'es' => 'SEO técnico: velocidad, datos estructurados y sitemap', 'en' => 'Technical SEO: speed, structured data and sitemap']),
+                    self::pick($locale, ['pt_BR' => 'Integração com WhatsApp, Google Analytics e Meta Pixel', 'es' => 'Integración con WhatsApp, Google Analytics y Meta Pixel', 'en' => 'WhatsApp, Google Analytics and Meta Pixel integration']),
+                    self::pick($locale, ['pt_BR' => 'Domínio, hospedagem e HTTPS configurados', 'es' => 'Dominio, hosting y HTTPS configurados', 'en' => 'Domain, hosting and HTTPS configured']),
+                    self::pick($locale, ['pt_BR' => 'Avaliação e melhoria de sites existentes (WordPress, Wix e outros)', 'es' => 'Evaluación y mejora de sitios existentes (WordPress, Wix y otros)', 'en' => 'Review and improvement of existing sites (WordPress, Wix and others)']),
                 ],
                 'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Criação de Sites e Landing Pages Profissionais | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Sites e landing pages rápidos, com SEO técnico e integração com WhatsApp e Google Analytics. Feitos em código próprio para carregar rápido e converter mais.'),
+                'faq' => self::faq($locale, [
+                    ['Quanto tempo leva para criar um site ou uma landing page?', 'Depende do número de páginas, do conteúdo e das integrações. O prazo é definido na proposta, depois de uma conversa rápida sobre o projeto.'],
+                    ['Por que fazer o site em código próprio e não em um construtor?', 'Um site em código próprio carrega mais rápido, não depende de plugins e pode ser otimizado em cada detalhe para o Google, o que ajuda no SEO e na conversão. Construtores prontos são uma boa opção quando você precisa editar tudo sozinho, e também trabalhamos com eles.'],
+                    ['Vocês melhoram um site que eu já tenho?', 'Sim. Avaliamos velocidade, SEO, textos e pontos de contato, e propomos melhorias no site atual ou uma nova versão, conforme o que trouxer mais resultado.'],
+                    ['O site vem integrado ao WhatsApp e ao Google Analytics?', 'Sim. Configuramos o botão de WhatsApp, o Google Analytics 4 com eventos de conversão e, se você anuncia, o Meta Pixel.'],
+                ]),
+            ],
+            [
+                'slug' => 'loja-virtual-ecommerce',
+                'icon' => 'ShoppingCart',
+                'group' => 'presence',
+                'title' => self::pick($locale, ['pt_BR' => 'Montagem de Loja Virtual', 'es' => 'Creación de tienda virtual', 'en' => 'Online store setup']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Sua loja pronta para vender na plataforma certa', 'es' => 'Tu tienda lista para vender en la plataforma adecuada', 'en' => 'Your store ready to sell on the right platform']),
+                'description' => self::pick($locale, [
+                    'pt_BR' => 'Montamos sua loja virtual na plataforma que faz mais sentido para o seu negócio, como Nuvemshop, Shopify, WooCommerce, Tray ou Loja Integrada, com produtos, pagamentos, frete e domínio configurados.',
+                    'es' => 'Montamos tu tienda virtual en la plataforma que tiene más sentido para tu negocio, como Nuvemshop, Shopify o WooCommerce, con productos, pagos, envíos y dominio configurados.',
+                    'en' => 'We set up your online store on the platform that best fits your business, such as Shopify, WooCommerce or Nuvemshop, with products, payments, shipping and domain configured.',
+                ]),
+                'badge' => 'Nuvemshop · Shopify · WooCommerce',
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de montar uma loja virtual'),
+                'deliverables' => [
+                    self::pick($locale, ['pt_BR' => 'Escolha da plataforma ideal para o seu caso', 'es' => 'Elección de la plataforma ideal para tu caso', 'en' => 'Choosing the right platform for your case']),
+                    self::pick($locale, ['pt_BR' => 'Cadastro do catálogo com apoio de IA para importar produtos', 'es' => 'Carga del catálogo con apoyo de IA para importar productos', 'en' => 'Catalog setup with AI-assisted product import']),
+                    self::pick($locale, ['pt_BR' => 'Pagamentos, frete e domínio configurados', 'es' => 'Pagos, envíos y dominio configurados', 'en' => 'Payments, shipping and domain configured']),
+                    self::pick($locale, ['pt_BR' => 'Integração com WhatsApp, Google Analytics e Meta Pixel', 'es' => 'Integración con WhatsApp, Google Analytics y Meta Pixel', 'en' => 'WhatsApp, Google Analytics and Meta Pixel integration']),
+                    self::pick($locale, ['pt_BR' => 'Treinamento para você operar a loja', 'es' => 'Capacitación para que operes la tienda', 'en' => 'Training so you can run the store']),
+                ],
+                'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Criação de Loja Virtual em Nuvemshop, Shopify e mais | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Montamos sua loja virtual em Nuvemshop, Shopify, WooCommerce, Tray ou Loja Integrada, com produtos, pagamentos, frete e domínio prontos para vender.'),
+                'faq' => self::faq($locale, [
+                    ['Qual a melhor plataforma para a minha loja virtual?', 'Depende do tamanho do catálogo, do orçamento mensal, dos meios de pagamento e de quem vai operar a loja. No diagnóstico comparamos as opções e indicamos a que faz mais sentido para o seu caso.'],
+                    ['Vocês cadastram os produtos?', 'Sim. Usamos IA para acelerar a importação e a padronização do catálogo a partir de planilhas, fotos ou de outra loja, e revisamos tudo antes de publicar.'],
+                    ['Já tenho uma loja. Vocês podem migrar ou melhorar?', 'Sim. Avaliamos a loja atual e propomos melhorias ou a migração para outra plataforma, preservando o catálogo e, sempre que possível, o histórico e o SEO.'],
+                    ['Preciso pagar mensalidade da plataforma?', 'A maioria das plataformas cobra um plano mensal ou uma taxa por venda, definidos por elas. O WooCommerce não tem mensalidade de plataforma, mas precisa de hospedagem. Explicamos os custos de cada opção antes de começar.'],
+                ]),
+            ],
+            [
+                'slug' => 'automacao-whatsapp',
+                'icon' => 'MessageCircle',
+                'group' => 'service',
+                'title' => self::pick($locale, ['pt_BR' => 'Automação WhatsApp Business', 'es' => 'Automatización de WhatsApp Business', 'en' => 'WhatsApp Business automation']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Atendimento 24 horas sem perder nenhum contato', 'es' => 'Atención 24 horas sin perder ningún contacto', 'en' => '24/7 support without missing a contact']),
+                'description' => self::pick($locale, [
+                    'pt_BR' => 'Atendimento 24/7, qualificação de leads e vendas automatizadas com IA via WhatsApp Business API.',
+                    'es' => 'Atención 24/7, calificación de leads y ventas automatizadas con IA vía WhatsApp Business API.',
+                    'en' => '24/7 support, lead qualification and AI-powered sales via WhatsApp Business API.',
+                ]),
+                'badge' => 'WhatsApp API + IA + n8n',
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre a Automação WhatsApp Business'),
+                'deliverables' => [
+                    self::pick($locale, ['pt_BR' => 'Setup e verificação da Cloud API', 'es' => 'Configuración y verificación de la Cloud API', 'en' => 'Cloud API setup and verification']),
+                    self::pick($locale, ['pt_BR' => 'Chatbot com IA conectado ao seu CRM', 'es' => 'Chatbot con IA conectado a tu CRM', 'en' => 'AI chatbot connected to your CRM']),
+                    self::pick($locale, ['pt_BR' => 'Funis de qualificação e vendas', 'es' => 'Embudos de calificación y ventas', 'en' => 'Qualification and sales funnels']),
+                    self::pick($locale, ['pt_BR' => 'Painel de métricas em tempo real', 'es' => 'Panel de métricas en tiempo real', 'en' => 'Real-time metrics dashboard']),
+                ],
+                'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Automação de WhatsApp com IA para Empresas | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Chatbot com IA no WhatsApp Business: atendimento 24 horas, qualificação de leads e vendas automatizadas, conectado ao seu CRM e às suas ferramentas.'),
+                'faq' => self::faq($locale, [
+                    ['O chatbot substitui o meu atendimento humano?', 'Não. A IA responde às dúvidas frequentes, qualifica o contato e agenda ou vende o que for possível. Quando o caso exige uma pessoa, a conversa é transferida para a equipe com todo o histórico.'],
+                    ['Preciso da API oficial do WhatsApp?', 'Para operações profissionais, recomendamos a API oficial da Meta (WhatsApp Business Platform), que é estável e segura. Fazemos a configuração e a verificação da conta.'],
+                    ['Funciona com o meu CRM ou sistema?', 'Sim. Integramos com CRMs, planilhas, sistemas de agenda e ERPs via API ou n8n.'],
+                ]),
+            ],
+            [
+                'slug' => 'implantacao-chatwoot',
+                'icon' => 'Headset',
+                'group' => 'service',
+                'title' => self::pick($locale, ['pt_BR' => 'Implantação de Chatwoot', 'es' => 'Implementación de Chatwoot', 'en' => 'Chatwoot implementation']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Todos os canais de atendimento em uma só caixa de entrada', 'es' => 'Todos los canales de atención en una sola bandeja de entrada', 'en' => 'All support channels in a single inbox']),
+                'description' => self::pick($locale, [
+                    'pt_BR' => 'Instalamos e configuramos o Chatwoot, plataforma de atendimento de código aberto, para reunir WhatsApp, Instagram, Facebook, e-mail e o chat do site em um só painel, com a sua equipe atendendo junto.',
+                    'es' => 'Instalamos y configuramos Chatwoot, plataforma de atención de código abierto, para reunir WhatsApp, Instagram, Facebook, e-mail y el chat del sitio en un solo panel, con tu equipo atendiendo en conjunto.',
+                    'en' => 'We install and configure Chatwoot, the open-source customer support platform, to bring WhatsApp, Instagram, Facebook, email and website chat into a single shared inbox.',
+                ]),
+                'badge' => 'Chatwoot + WhatsApp + IA',
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de implantar o Chatwoot na minha empresa'),
+                'deliverables' => [
+                    self::pick($locale, ['pt_BR' => 'Instalação em servidor próprio, com HTTPS e backup', 'es' => 'Instalación en servidor propio, con HTTPS y backup', 'en' => 'Self-hosted installation with HTTPS and backups']),
+                    self::pick($locale, ['pt_BR' => 'Conexão de WhatsApp, Instagram, Facebook, e-mail e chat do site', 'es' => 'Conexión de WhatsApp, Instagram, Facebook, e-mail y chat del sitio', 'en' => 'WhatsApp, Instagram, Facebook, email and website chat connected']),
+                    self::pick($locale, ['pt_BR' => 'Equipes, etiquetas, respostas prontas e distribuição de conversas', 'es' => 'Equipos, etiquetas, respuestas rápidas y distribución de conversaciones', 'en' => 'Teams, labels, canned responses and conversation routing']),
+                    self::pick($locale, ['pt_BR' => 'Chatbot com IA e automações com n8n', 'es' => 'Chatbot con IA y automatizaciones con n8n', 'en' => 'AI chatbot and n8n automations']),
+                    self::pick($locale, ['pt_BR' => 'Treinamento da equipe de atendimento', 'es' => 'Capacitación del equipo de atención', 'en' => 'Support team training']),
+                ],
+                'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Implantação de Chatwoot: Atendimento Multicanal | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Chatwoot instalado em servidor próprio, com WhatsApp, Instagram, e-mail e chat do site em um só painel, chatbot com IA e treinamento da equipe.'),
+                'faq' => self::faq($locale, [
+                    ['O que é o Chatwoot?', 'É uma plataforma de atendimento ao cliente de código aberto. Ela reúne as conversas de vários canais em uma caixa de entrada compartilhada, com equipes, etiquetas, respostas prontas e relatórios.'],
+                    ['Preciso pagar licença por atendente?', 'Na versão de código aberto instalada em servidor próprio, não há licença por atendente: o custo fica com o servidor e, se usar a API oficial do WhatsApp, com as mensagens cobradas pela Meta. Alguns recursos avançados são exclusivos dos planos pagos do Chatwoot.'],
+                    ['Dá para conectar o WhatsApp?', 'Sim. O Chatwoot se conecta à API oficial do WhatsApp e, quando faz sentido, a outras integrações. Explicamos as vantagens e os riscos de cada opção.'],
+                    ['Vocês cuidam do servidor depois da implantação?', 'Podemos cuidar das atualizações, do backup e do monitoramento, para a sua equipe se preocupar apenas com o atendimento.'],
+                ]),
+            ],
+            [
+                'slug' => 'disparos-whatsapp',
+                'icon' => 'Send',
+                'group' => 'service',
+                'title' => self::pick($locale, ['pt_BR' => 'Disparos e Campanhas no WhatsApp', 'es' => 'Envíos y campañas por WhatsApp', 'en' => 'WhatsApp broadcasts and campaigns']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Campanhas para a sua base, com segurança para o seu número', 'es' => 'Campañas para tu base, con seguridad para tu número', 'en' => 'Campaigns to your contacts, keeping your number safe']),
+                'description' => self::pick($locale, [
+                    'pt_BR' => 'Planejamos e configuramos disparos no WhatsApp para clientes que autorizaram o contato: promoções, lembretes, reativação e avisos, com personalização, agendamento e relatórios. Recomendamos a API oficial da Meta e explicamos os riscos de cada alternativa.',
+                    'es' => 'Planificamos y configuramos envíos por WhatsApp para clientes que autorizaron el contacto: promociones, recordatorios, reactivación y avisos, con personalización, programación e informes. Recomendamos la API oficial de Meta y explicamos los riesgos de cada alternativa.',
+                    'en' => 'We plan and set up WhatsApp broadcasts to customers who opted in: promotions, reminders, win-back and notices, with personalization, scheduling and reports. We recommend the official Meta API and explain the risks of each alternative.',
+                ]),
+                'badge' => self::pick($locale, ['pt_BR' => 'API oficial + n8n', 'es' => 'API oficial + n8n', 'en' => 'Official API + n8n']),
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de fazer campanhas e disparos no WhatsApp'),
+                'deliverables' => [
+                    self::pick($locale, ['pt_BR' => 'Configuração da API oficial e dos modelos de mensagem', 'es' => 'Configuración de la API oficial y de las plantillas de mensaje', 'en' => 'Official API and message template setup']),
+                    self::pick($locale, ['pt_BR' => 'Organização da base com consentimento (LGPD)', 'es' => 'Organización de la base con consentimiento', 'en' => 'Opt-in contact base organization']),
+                    self::pick($locale, ['pt_BR' => 'Mensagens personalizadas e agendadas', 'es' => 'Mensajes personalizados y programados', 'en' => 'Personalized, scheduled messages']),
+                    self::pick($locale, ['pt_BR' => 'Relatórios de entrega, leitura e resposta', 'es' => 'Informes de entrega, lectura y respuesta', 'en' => 'Delivery, read and reply reports']),
+                    self::pick($locale, ['pt_BR' => 'Respostas direcionadas para o atendimento (Chatwoot ou CRM)', 'es' => 'Respuestas dirigidas a la atención (Chatwoot o CRM)', 'en' => 'Replies routed to your support team (Chatwoot or CRM)']),
+                ],
+                'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Disparo em Massa no WhatsApp com API Oficial | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Campanhas no WhatsApp para a sua base de clientes, com API oficial da Meta, mensagens personalizadas, agendamento, relatórios e respeito à LGPD.'),
+                'faq' => self::faq($locale, [
+                    ['Disparo em massa no WhatsApp pode bloquear o meu número?', 'Pode, quando é feito por ferramentas não oficiais ou para contatos que não autorizaram. Com a API oficial da Meta, modelos aprovados e uma base com consentimento, o risco cai muito. Avaliamos o seu caso e deixamos claros os riscos de cada opção.'],
+                    ['Quanto custa enviar mensagens pela API oficial?', 'A Meta cobra pelas mensagens de modelo enviadas, com valores que variam conforme a categoria (marketing, utilidade ou autenticação) e o país. Mostramos a estimativa antes de cada campanha.'],
+                    ['Posso enviar para qualquer lista de contatos?', 'Não é recomendado. Pela LGPD e pelas regras do WhatsApp, o ideal é enviar apenas para quem autorizou receber mensagens da sua empresa. Ajudamos a organizar a base e a coletar esse consentimento.'],
+                ]),
             ],
             [
                 'slug' => 'automacao-instagram',
                 'icon' => 'Instagram',
-                'title' => self::pick($locale, ['pt_BR' => 'Automação Instagram', 'es' => 'Automatizacion Instagram', 'en' => 'Instagram automation']),
-                'highlight' => self::pick($locale, ['pt_BR' => '500% mais leads qualificados', 'es' => '500% mas leads calificados', 'en' => '500% more qualified leads']),
+                'group' => 'service',
+                'title' => self::pick($locale, ['pt_BR' => 'Automação Instagram', 'es' => 'Automatización de Instagram', 'en' => 'Instagram automation']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Nenhum comentário ou direct sem resposta', 'es' => 'Ningún comentario o mensaje directo sin respuesta', 'en' => 'No comment or DM left unanswered']),
                 'description' => self::pick($locale, [
                     'pt_BR' => 'Captura de leads, respostas inteligentes em comentários e DMs, engajamento e venda direto pelo Instagram.',
                     'es' => 'Captura de leads, respuestas inteligentes en comentarios y DMs, engagement y venta directo por Instagram.',
@@ -247,94 +382,203 @@ class SiteCatalog
                 'badge' => 'Instagram API + IA',
                 'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre a Automação Instagram'),
                 'deliverables' => [
-                    self::pick($locale, ['pt_BR' => 'Auto-resposta em comentários e DMs', 'es' => 'Auto-respuesta en comentarios y DMs', 'en' => 'Auto-reply for comments and DMs']),
-                    self::pick($locale, ['pt_BR' => 'Captura e envio de leads para CRM', 'es' => 'Captura y envio de leads al CRM', 'en' => 'Capture and send leads to CRM']),
-                    self::pick($locale, ['pt_BR' => 'Sequências de nutrição automática', 'es' => 'Secuencias de nutricion automatica', 'en' => 'Automatic nurture sequences']),
-                    self::pick($locale, ['pt_BR' => 'Relatorios de engajamento por post', 'es' => 'Reportes de engagement por post', 'en' => 'Per-post engagement reports']),
+                    self::pick($locale, ['pt_BR' => 'Auto-resposta em comentários e DMs', 'es' => 'Respuesta automática en comentarios y DMs', 'en' => 'Auto-reply for comments and DMs']),
+                    self::pick($locale, ['pt_BR' => 'Captura e envio de leads para CRM', 'es' => 'Captura y envío de leads al CRM', 'en' => 'Capture and send leads to CRM']),
+                    self::pick($locale, ['pt_BR' => 'Sequências de nutrição automática', 'es' => 'Secuencias de nutrición automática', 'en' => 'Automatic nurture sequences']),
+                    self::pick($locale, ['pt_BR' => 'Relatórios de engajamento por post', 'es' => 'Informes de engagement por post', 'en' => 'Per-post engagement reports']),
                 ],
                 'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Automação de Instagram: Comentários e Directs com IA | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Respostas automáticas com IA em comentários e directs, captura de leads e envio para o seu CRM. Transforme o engajamento do Instagram em vendas.'),
+                'faq' => self::faq($locale, [
+                    ['A automação de Instagram é permitida?', 'Sim, quando feita pela API oficial da Meta, que permite responder comentários e mensagens diretas de contas profissionais.'],
+                    ['Funciona com posts e anúncios?', 'Sim. Podemos acionar respostas a partir de palavras-chave em comentários de posts e anúncios e levar a conversa para o direct ou para o WhatsApp.'],
+                ]),
+            ],
+            [
+                'slug' => 'automacao-n8n',
+                'icon' => 'Network',
+                'group' => 'automation',
+                'title' => self::pick($locale, ['pt_BR' => 'Automação com n8n', 'es' => 'Automatización con n8n', 'en' => 'n8n automation']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Seus sistemas trabalhando juntos, sem digitação dupla', 'es' => 'Tus sistemas trabajando juntos, sin doble digitación', 'en' => 'Your systems working together, no double entry']),
+                'description' => self::pick($locale, [
+                    'pt_BR' => 'Implantamos o n8n em servidor próprio e criamos fluxos que conectam CRM, planilhas, ERP, WhatsApp, e-mail e agentes de IA, com monitoramento de falhas e documentação.',
+                    'es' => 'Implementamos n8n en servidor propio y creamos flujos que conectan CRM, planillas, ERP, WhatsApp, e-mail y agentes de IA, con monitoreo de fallas y documentación.',
+                    'en' => 'We deploy self-hosted n8n and build workflows connecting CRM, spreadsheets, ERP, WhatsApp, email and AI agents, with failure monitoring and documentation.',
+                ]),
+                'badge' => 'n8n + APIs + IA',
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de criar automações com n8n'),
+                'deliverables' => [
+                    self::pick($locale, ['pt_BR' => 'Instalação do n8n em servidor próprio, com HTTPS e backup', 'es' => 'Instalación de n8n en servidor propio, con HTTPS y backup', 'en' => 'Self-hosted n8n installation with HTTPS and backups']),
+                    self::pick($locale, ['pt_BR' => 'Fluxos entre CRM, planilhas, ERP, WhatsApp e e-mail', 'es' => 'Flujos entre CRM, planillas, ERP, WhatsApp y e-mail', 'en' => 'Workflows across CRM, spreadsheets, ERP, WhatsApp and email']),
+                    self::pick($locale, ['pt_BR' => 'Agentes de IA dentro dos fluxos', 'es' => 'Agentes de IA dentro de los flujos', 'en' => 'AI agents inside your workflows']),
+                    self::pick($locale, ['pt_BR' => 'Alertas de falha e monitoramento', 'es' => 'Alertas de fallas y monitoreo', 'en' => 'Failure alerts and monitoring']),
+                    self::pick($locale, ['pt_BR' => 'Documentação e treinamento para a sua equipe', 'es' => 'Documentación y capacitación para tu equipo', 'en' => 'Documentation and training for your team']),
+                ],
+                'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Especialista em n8n: Implantação e Automações | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Implantação de n8n em servidor próprio e criação de automações entre CRM, ERP, planilhas, WhatsApp e IA, com monitoramento, documentação e treinamento.'),
+                'faq' => self::faq($locale, [
+                    ['O que é o n8n?', 'É uma ferramenta de automação de fluxos de trabalho que conecta centenas de aplicativos e APIs. Ela pode rodar em servidor próprio, o que dá mais controle sobre os dados e os custos.'],
+                    ['n8n em servidor próprio ou na nuvem do n8n?', 'Em servidor próprio você tem mais controle e custo previsível; na nuvem oficial, menos manutenção. Indicamos a melhor opção para o volume e a sensibilidade dos seus dados.'],
+                    ['Vocês ensinam a minha equipe a criar automações?', 'Sim. Entregamos documentação e treinamento, e também oferecemos mentoria para quem quer aprender a criar os próprios fluxos.'],
+                ]),
             ],
             [
                 'slug' => 'automacao-processos',
                 'icon' => 'Workflow',
-                'title' => self::pick($locale, ['pt_BR' => 'Automação de Processos Internos', 'es' => 'Automatizacion de procesos internos', 'en' => 'Internal process automation']),
-                'highlight' => self::pick($locale, ['pt_BR' => '40h economizadas por semana', 'es' => '40h ahorradas por semana', 'en' => '40 hours saved per week']),
+                'group' => 'automation',
+                'title' => self::pick($locale, ['pt_BR' => 'Automação de Processos Internos', 'es' => 'Automatización de procesos internos', 'en' => 'Internal process automation']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Menos tarefa manual, mais tempo para o que importa', 'es' => 'Menos tareas manuales, más tiempo para lo que importa', 'en' => 'Less manual work, more time for what matters']),
                 'description' => self::pick($locale, [
                     'pt_BR' => 'Aprovações automáticas, integrações entre sistemas e relatórios em tempo real para times mais produtivos.',
-                    'es' => 'Aprobaciones automaticas, integraciones entre sistemas y reportes en tiempo real para equipos mas productivos.',
+                    'es' => 'Aprobaciones automáticas, integraciones entre sistemas e informes en tiempo real para equipos más productivos.',
                     'en' => 'Automated approvals, system integrations and real-time reports for more productive teams.',
                 ]),
-                'badge' => 'N8N + APIs + IA',
+                'badge' => 'n8n + APIs + IA',
                 'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre Automação de Processos Internos'),
                 'deliverables' => [
                     self::pick($locale, ['pt_BR' => 'Mapeamento de processos com IA', 'es' => 'Mapeo de procesos con IA', 'en' => 'AI-driven process mapping']),
-                    self::pick($locale, ['pt_BR' => 'Workflows N8N customizados', 'es' => 'Workflows N8N personalizados', 'en' => 'Custom N8N workflows']),
-                    self::pick($locale, ['pt_BR' => 'Integração com seus sistemas via API', 'es' => 'Integracion con tus sistemas via API', 'en' => 'Integration with your systems via API']),
+                    self::pick($locale, ['pt_BR' => 'Workflows n8n customizados', 'es' => 'Workflows n8n personalizados', 'en' => 'Custom n8n workflows']),
+                    self::pick($locale, ['pt_BR' => 'Integração com seus sistemas via API', 'es' => 'Integración con tus sistemas vía API', 'en' => 'Integration with your systems via API']),
                     self::pick($locale, ['pt_BR' => 'Dashboards de acompanhamento', 'es' => 'Dashboards de seguimiento', 'en' => 'Tracking dashboards']),
                 ],
                 'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Automação de Processos Empresariais com IA | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Aprovações, relatórios e integrações automáticas com n8n, APIs e IA. Mapeamos seus processos e eliminamos o trabalho manual repetitivo da sua equipe.'),
+                'faq' => [],
             ],
             [
                 'slug' => 'integracao-sistemas',
                 'icon' => 'Database',
-                'title' => self::pick($locale, ['pt_BR' => 'Integração de Sistemas Legados', 'es' => 'Integracion de sistemas legados', 'en' => 'Legacy systems integration']),
-                'highlight' => self::pick($locale, ['pt_BR' => 'Zero downtime garantido', 'es' => 'Zero downtime garantizado', 'en' => 'Zero downtime guaranteed']),
+                'group' => 'automation',
+                'title' => self::pick($locale, ['pt_BR' => 'Integração de Sistemas Legados', 'es' => 'Integración de sistemas legados', 'en' => 'Legacy systems integration']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Integração sem parar a sua operação', 'es' => 'Integración sin detener tu operación', 'en' => 'Integration without stopping your operation']),
                 'description' => self::pick($locale, [
                     'pt_BR' => 'Conectamos sistemas antigos com novas tecnologias sem interromper operações, com segurança e auditoria.',
-                    'es' => 'Conectamos sistemas antiguos con nuevas tecnologias sin interrumpir operaciones, con seguridad y auditoria.',
+                    'es' => 'Conectamos sistemas antiguos con nuevas tecnologías sin interrumpir operaciones, con seguridad y auditoría.',
                     'en' => 'We connect legacy systems with new technologies without interrupting operations, with security and audit.',
                 ]),
-                'badge' => 'Laravel + REST + Microservicos',
+                'badge' => 'Laravel + APIs REST',
                 'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre Integração de Sistemas'),
                 'deliverables' => [
-                    self::pick($locale, ['pt_BR' => 'Discovery e arquitetura de integração', 'es' => 'Discovery y arquitectura de integracion', 'en' => 'Integration discovery and architecture']),
-                    self::pick($locale, ['pt_BR' => 'API gateway e autenticação centralizada', 'es' => 'API gateway y autenticacion centralizada', 'en' => 'API gateway and centralized auth']),
-                    self::pick($locale, ['pt_BR' => 'Pipelines ETL e sincronização', 'es' => 'Pipelines ETL y sincronizacion', 'en' => 'ETL pipelines and sync']),
+                    self::pick($locale, ['pt_BR' => 'Discovery e arquitetura de integração', 'es' => 'Discovery y arquitectura de integración', 'en' => 'Integration discovery and architecture']),
+                    self::pick($locale, ['pt_BR' => 'API gateway e autenticação centralizada', 'es' => 'API gateway y autenticación centralizada', 'en' => 'API gateway and centralized auth']),
+                    self::pick($locale, ['pt_BR' => 'Pipelines ETL e sincronização', 'es' => 'Pipelines ETL y sincronización', 'en' => 'ETL pipelines and sync']),
                     self::pick($locale, ['pt_BR' => 'Monitoramento e observabilidade', 'es' => 'Monitoreo y observabilidad', 'en' => 'Monitoring and observability']),
                 ],
                 'process' => self::defaultProcess($locale),
-            ],
-            [
-                'slug' => 'ia-analise-preditiva',
-                'icon' => 'Brain',
-                'title' => self::pick($locale, ['pt_BR' => 'IA para Análise Preditiva', 'es' => 'IA para analisis predictivo', 'en' => 'AI for predictive analytics']),
-                'highlight' => self::pick($locale, ['pt_BR' => '85% precisão em previsões', 'es' => '85% precision en pronosticos', 'en' => '85% forecast accuracy']),
-                'description' => self::pick($locale, [
-                    'pt_BR' => 'Insights automáticos, previsões precisas e decisões baseadas em dados com modelos de IA próprios e LLMs.',
-                    'es' => 'Insights automaticos, pronosticos precisos y decisiones basadas en datos con modelos de IA propios y LLMs.',
-                    'en' => 'Automated insights, accurate forecasts and data-driven decisions with custom AI models and LLMs.',
-                ]),
-                'badge' => 'OpenAI / Claude / Gemini',
-                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre IA para Análise Preditiva'),
-                'deliverables' => [
-                    self::pick($locale, ['pt_BR' => 'Coleta e limpeza de dados', 'es' => 'Recoleccion y limpieza de datos', 'en' => 'Data collection and cleaning']),
-                    self::pick($locale, ['pt_BR' => 'Modelos preditivos customizados', 'es' => 'Modelos predictivos personalizados', 'en' => 'Custom predictive models']),
-                    self::pick($locale, ['pt_BR' => 'Dashboards interativos', 'es' => 'Dashboards interactivos', 'en' => 'Interactive dashboards']),
-                    self::pick($locale, ['pt_BR' => 'Alertas e recomendações via IA', 'es' => 'Alertas y recomendaciones via IA', 'en' => 'AI-powered alerts and recommendations']),
-                ],
-                'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Integração de Sistemas Legados e APIs | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Conectamos sistemas antigos a novas ferramentas por API, sem parar a operação: sincronização de dados, autenticação centralizada e monitoramento.'),
+                'faq' => [],
             ],
             [
                 'slug' => 'sistemas-sob-medida',
                 'icon' => 'Globe',
+                'group' => 'systems',
                 'title' => self::pick($locale, ['pt_BR' => 'Sistemas Web Sob Medida', 'es' => 'Sistemas web a medida', 'en' => 'Custom web systems']),
-                'highlight' => self::pick($locale, ['pt_BR' => '100% adequação ao negócio', 'es' => '100% adecuacion al negócio', 'en' => '100% business fit']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Mais de 30 projetos entregues', 'es' => 'Más de 30 proyectos entregados', 'en' => '30+ projects delivered']),
                 'description' => self::pick($locale, [
-                    'pt_BR' => 'Plataformas customizadas, dashboards executivos e portais de cliente completos, performaticos e escalaveis.',
-                    'es' => 'Plataformas personalizadas, dashboards ejecutivos y portales de cliente completos, performantes y escalables.',
-                    'en' => 'Custom platforms, executive dashboards and complete client portals, performant and scalable.',
+                    'pt_BR' => 'Plataformas customizadas, ERPs, dashboards executivos e portais de cliente completos, rápidos e escaláveis. Também resgatamos sistemas deixados pela metade.',
+                    'es' => 'Plataformas personalizadas, ERPs, dashboards ejecutivos y portales de cliente completos, rápidos y escalables. También rescatamos sistemas abandonados a mitad de camino.',
+                    'en' => 'Custom platforms, ERPs, executive dashboards and complete client portals, fast and scalable. We also rescue unfinished systems.',
                 ]),
                 'badge' => 'Laravel + Inertia + Vue',
                 'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre Sistemas Web Sob Medida'),
                 'deliverables' => [
                     self::pick($locale, ['pt_BR' => 'Discovery de produto e UX', 'es' => 'Discovery de producto y UX', 'en' => 'Product discovery and UX']),
-                    self::pick($locale, ['pt_BR' => 'Desenvolvimento agil em sprints', 'es' => 'Desarrollo agil en sprints', 'en' => 'Agile development in sprints']),
+                    self::pick($locale, ['pt_BR' => 'Desenvolvimento ágil em sprints', 'es' => 'Desarrollo ágil en sprints', 'en' => 'Agile development in sprints']),
                     self::pick($locale, ['pt_BR' => 'Deploy automatizado e CI/CD', 'es' => 'Deploy automatizado y CI/CD', 'en' => 'Automated deploy and CI/CD']),
-                    self::pick($locale, ['pt_BR' => 'Suporte e evolução contínua', 'es' => 'Soporte y evolucion continua', 'en' => 'Ongoing support and evolution']),
+                    self::pick($locale, ['pt_BR' => 'Suporte e evolução contínua', 'es' => 'Soporte y evolución continua', 'en' => 'Ongoing support and evolution']),
                 ],
                 'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'Desenvolvimento de Sistemas Web Sob Medida | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Sistemas web, ERPs e portais sob medida em Laravel, feitos para o seu processo. Também resgatamos e modernizamos sistemas abandonados. Mais de 30 projetos.'),
+                'faq' => self::faq($locale, [
+                    ['Vocês assumem um sistema que outro desenvolvedor deixou pela metade?', 'Sim. Avaliamos o código e os dados e decidimos com você entre modernizar o que existe ou reconstruir aproveitando o banco de dados, sem perder o histórico.'],
+                    ['Quanto custa um sistema sob medida?', 'Depende do escopo. Por isso começamos com um diagnóstico gratuito e entregamos uma proposta com escopo, prazo e investimento. O sistema também pode ser construído em etapas.'],
+                ]),
+            ],
+            [
+                'slug' => 'ia-analise-preditiva',
+                'icon' => 'Brain',
+                'group' => 'systems',
+                'title' => self::pick($locale, ['pt_BR' => 'IA para Análise Preditiva', 'es' => 'IA para análisis predictivo', 'en' => 'AI for predictive analytics']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Decisões guiadas pelos seus dados', 'es' => 'Decisiones guiadas por tus datos', 'en' => 'Decisions driven by your data']),
+                'description' => self::pick($locale, [
+                    'pt_BR' => 'Insights automáticos, previsões e decisões baseadas em dados com modelos de IA e LLMs.',
+                    'es' => 'Insights automáticos, pronósticos y decisiones basadas en datos con modelos de IA y LLMs.',
+                    'en' => 'Automated insights, forecasts and data-driven decisions with AI models and LLMs.',
+                ]),
+                'badge' => 'OpenAI / Claude / Gemini',
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre IA para Análise Preditiva'),
+                'deliverables' => [
+                    self::pick($locale, ['pt_BR' => 'Coleta e limpeza de dados', 'es' => 'Recolección y limpieza de datos', 'en' => 'Data collection and cleaning']),
+                    self::pick($locale, ['pt_BR' => 'Modelos preditivos customizados', 'es' => 'Modelos predictivos personalizados', 'en' => 'Custom predictive models']),
+                    self::pick($locale, ['pt_BR' => 'Dashboards interativos', 'es' => 'Dashboards interactivos', 'en' => 'Interactive dashboards']),
+                    self::pick($locale, ['pt_BR' => 'Alertas e recomendações via IA', 'es' => 'Alertas y recomendaciones vía IA', 'en' => 'AI-powered alerts and recommendations']),
+                ],
+                'process' => self::defaultProcess($locale),
+                'seoTitle' => self::ptOnly($locale, 'IA para Análise de Dados e Previsões | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Modelos de IA e LLMs aplicados aos dados da sua empresa: previsões, alertas, recomendações e dashboards para decidir com mais segurança.'),
+                'faq' => [],
+            ],
+            [
+                'slug' => 'mentoria-automacao-e-tecnologia',
+                'icon' => 'GraduationCap',
+                'group' => 'mentoring',
+                'title' => self::pick($locale, ['pt_BR' => 'Mentoria em Automação, IA e Tecnologia', 'es' => 'Mentoría en automatización, IA y tecnología', 'en' => 'Automation, AI and technology mentoring']),
+                'highlight' => self::pick($locale, ['pt_BR' => 'Aprenda a automatizar e decida a tecnologia com segurança', 'es' => 'Aprende a automatizar y decide la tecnología con seguridad', 'en' => 'Learn to automate and make tech decisions with confidence']),
+                'description' => self::pick($locale, [
+                    'pt_BR' => 'Mentoria individual para empreendedores e profissionais que querem aprender n8n e agentes de IA na prática, e para empresários que precisam decidir o que digitalizar, quais ferramentas usar e como contratar tecnologia.',
+                    'es' => 'Mentoría individual para emprendedores y profesionales que quieren aprender n8n y agentes de IA en la práctica, y para empresarios que necesitan decidir qué digitalizar, qué herramientas usar y cómo contratar tecnología.',
+                    'en' => 'One-on-one mentoring for entrepreneurs and professionals who want to learn n8n and AI agents hands-on, and for business owners deciding what to digitize, which tools to use and how to hire technology.',
+                ]),
+                'badge' => self::pick($locale, ['pt_BR' => 'n8n + IA + Gestão', 'es' => 'n8n + IA + Gestión', 'en' => 'n8n + AI + Management']),
+                'whatsapp' => $whatsappBase.rawurlencode('Olá, gostaria de saber mais sobre a mentoria em automação e IA'),
+                'deliverables' => [
+                    self::pick($locale, ['pt_BR' => 'Encontros individuais online, ao vivo', 'es' => 'Encuentros individuales online, en vivo', 'en' => 'Live one-on-one online sessions']),
+                    self::pick($locale, ['pt_BR' => 'Plano de automação e tecnologia para o seu negócio', 'es' => 'Plan de automatización y tecnología para tu negocio', 'en' => 'Automation and technology plan for your business']),
+                    self::pick($locale, ['pt_BR' => 'Prática com n8n e agentes de IA nos seus casos reais', 'es' => 'Práctica con n8n y agentes de IA en tus casos reales', 'en' => 'Hands-on n8n and AI agents on your real cases']),
+                    self::pick($locale, ['pt_BR' => 'Apoio na escolha de ferramentas, fornecedores e prioridades', 'es' => 'Apoyo en la elección de herramientas, proveedores y prioridades', 'en' => 'Help choosing tools, vendors and priorities']),
+                    self::pick($locale, ['pt_BR' => 'Formato e frequência combinados com você', 'es' => 'Formato y frecuencia acordados contigo', 'en' => 'Format and frequency agreed with you']),
+                ],
+                'process' => [
+                    ['title' => self::pick($locale, ['pt_BR' => 'Conversa inicial', 'es' => 'Conversación inicial', 'en' => 'Intro call']), 'description' => self::pick($locale, ['pt_BR' => 'Entendemos o seu momento, os seus objetivos e o que você quer aprender ou decidir.', 'es' => 'Entendemos tu momento, tus objetivos y lo que quieres aprender o decidir.', 'en' => 'We understand where you are, your goals and what you want to learn or decide.'])],
+                    ['title' => self::pick($locale, ['pt_BR' => 'Plano personalizado', 'es' => 'Plan personalizado', 'en' => 'Personalized plan']), 'description' => self::pick($locale, ['pt_BR' => 'Montamos um roteiro de encontros com os temas e as entregas de cada etapa.', 'es' => 'Armamos una hoja de ruta con los temas y entregas de cada etapa.', 'en' => 'We build a session roadmap with the topics and outcomes of each stage.'])],
+                    ['title' => self::pick($locale, ['pt_BR' => 'Encontros práticos', 'es' => 'Encuentros prácticos', 'en' => 'Hands-on sessions']), 'description' => self::pick($locale, ['pt_BR' => 'Trabalhamos nos seus casos reais, com exercícios e revisão do que você construiu.', 'es' => 'Trabajamos en tus casos reales, con ejercicios y revisión de lo que construiste.', 'en' => 'We work on your real cases, with exercises and reviews of what you built.'])],
+                    ['title' => self::pick($locale, ['pt_BR' => 'Autonomia', 'es' => 'Autonomía', 'en' => 'Autonomy']), 'description' => self::pick($locale, ['pt_BR' => 'Você sai com o conhecimento e o plano para seguir sozinho, com a opção de continuar o acompanhamento.', 'es' => 'Sales con el conocimiento y el plan para seguir solo, con la opción de continuar el acompañamiento.', 'en' => 'You leave with the knowledge and plan to move forward, with the option to keep the support going.'])],
+                ],
+                'seoTitle' => self::ptOnly($locale, 'Mentoria em n8n, IA e Automação para Empresas | WMST'),
+                'seoDescription' => self::ptOnly($locale, 'Mentoria individual em n8n, agentes de IA e automação, e consultoria de tecnologia para empresários decidirem o que digitalizar e como investir.'),
+                'faq' => self::faq($locale, [
+                    ['Preciso saber programar para fazer a mentoria?', 'Não. O n8n é uma ferramenta visual, e o conteúdo é adaptado ao seu nível. Para quem já programa, aprofundamos em APIs e integrações.'],
+                    ['Para quem é a mentoria?', 'Para empreendedores que querem automatizar o próprio negócio, profissionais que querem aprender a criar automações e empresários que precisam de apoio para tomar decisões de tecnologia.'],
+                    ['Como funcionam os encontros?', 'Os encontros são online e ao vivo. Formato, duração e frequência são combinados no início, conforme o seu objetivo.'],
+                ]),
             ],
         ];
+    }
+
+    /**
+     * Texto exclusivo da versão em português (SEO local); nos demais idiomas a página usa título e descrição.
+     */
+    private static function ptOnly(string $locale, string $text): ?string
+    {
+        return $locale === 'pt_BR' ? $text : null;
+    }
+
+    /**
+     * @param  array<int, array{0: string, 1: string}>  $items
+     * @return array<int, array{question: string, answer: string}>
+     */
+    private static function faq(string $locale, array $items): array
+    {
+        if ($locale !== 'pt_BR') {
+            return [];
+        }
+
+        return array_map(fn (array $item): array => ['question' => $item[0], 'answer' => $item[1]], $items);
     }
 
     /**
@@ -371,10 +615,10 @@ class SiteCatalog
     private static function defaultProcess(string $locale): array
     {
         return [
-            ['title' => self::pick($locale, ['pt_BR' => 'Diagnostico', 'es' => 'Diagnostico', 'en' => 'Discovery']), 'description' => self::pick($locale, ['pt_BR' => 'Mapeamos seus processos atuais e oportunidades de automação.', 'es' => 'Mapeamos tus procesos actuales y oportunidades de automatizacion.', 'en' => 'We map your current processes and automation opportunities.'])],
-            ['title' => self::pick($locale, ['pt_BR' => 'Proposta', 'es' => 'Propuesta', 'en' => 'Proposal']), 'description' => self::pick($locale, ['pt_BR' => 'Escopo, cronograma e ROI esperado em ate 48h.', 'es' => 'Alcance, cronograma y ROI esperado en hasta 48h.', 'en' => 'Scope, timeline and expected ROI within 48h.'])],
-            ['title' => self::pick($locale, ['pt_BR' => 'Implementação', 'es' => 'Implementacion', 'en' => 'Implementation']), 'description' => self::pick($locale, ['pt_BR' => 'Sprints semanais com entregas contínuas e validação.', 'es' => 'Sprints semanales con entregas continuas y validacion.', 'en' => 'Weekly sprints with continuous delivery and validation.'])],
-            ['title' => self::pick($locale, ['pt_BR' => 'Operação', 'es' => 'Operacion', 'en' => 'Operation']), 'description' => self::pick($locale, ['pt_BR' => 'Suporte, monitoramento e melhorias contínuas pós go-live.', 'es' => 'Soporte, monitoreo y mejoras continuas post go-live.', 'en' => 'Support, monitoring and continuous improvement after go-live.'])],
+            ['title' => self::pick($locale, ['pt_BR' => 'Diagnóstico', 'es' => 'Diagnóstico', 'en' => 'Discovery']), 'description' => self::pick($locale, ['pt_BR' => 'Mapeamos seus processos atuais e oportunidades de automação.', 'es' => 'Mapeamos tus procesos actuales y oportunidades de automatización.', 'en' => 'We map your current processes and automation opportunities.'])],
+            ['title' => self::pick($locale, ['pt_BR' => 'Proposta', 'es' => 'Propuesta', 'en' => 'Proposal']), 'description' => self::pick($locale, ['pt_BR' => 'Escopo, cronograma e retorno esperado em até 48h.', 'es' => 'Alcance, cronograma y retorno esperado en hasta 48h.', 'en' => 'Scope, timeline and expected ROI within 48h.'])],
+            ['title' => self::pick($locale, ['pt_BR' => 'Implementação', 'es' => 'Implementación', 'en' => 'Implementation']), 'description' => self::pick($locale, ['pt_BR' => 'Sprints semanais com entregas contínuas e validação.', 'es' => 'Sprints semanales con entregas continuas y validación.', 'en' => 'Weekly sprints with continuous delivery and validation.'])],
+            ['title' => self::pick($locale, ['pt_BR' => 'Operação', 'es' => 'Operación', 'en' => 'Operation']), 'description' => self::pick($locale, ['pt_BR' => 'Suporte, monitoramento e melhorias contínuas pós go-live.', 'es' => 'Soporte, monitoreo y mejoras continuas post go-live.', 'en' => 'Support, monitoring and continuous improvement after go-live.'])],
         ];
     }
 

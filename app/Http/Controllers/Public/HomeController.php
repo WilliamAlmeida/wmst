@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\AiAgent;
+use App\Support\SiteCatalog;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
@@ -40,9 +41,32 @@ class HomeController extends Controller
                 ['label' => 'Disponibilidade média', 'value' => '99.9%'],
                 ['label' => 'Suporte especializado', 'value' => '24/7'],
             ],
+            'services' => $this->featuredServices($activeLocale),
+            'cases' => array_map(
+                fn (array $case): array => array_intersect_key($case, array_flip(['slug', 'icon', 'metric', 'segment', 'title'])),
+                array_slice(SiteCatalog::cases($activeLocale), 0, 3),
+            ),
             'whatsappBase' => $whatsappBase,
             'whatsappUrl' => $whatsappBase.rawurlencode('Olá, gostaria de falar com a WMST!'),
         ]);
+    }
+
+    /**
+     * Soluções em destaque na home, na ordem de exibição.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function featuredServices(string $locale): array
+    {
+        $featured = ['criacao-de-sites-e-landing-pages', 'loja-virtual-ecommerce', 'automacao-whatsapp', 'implantacao-chatwoot', 'automacao-n8n', 'sistemas-sob-medida'];
+
+        $services = collect(SiteCatalog::services($locale))->keyBy('slug');
+
+        return collect($featured)
+            ->map(fn (string $slug): array => $services[$slug])
+            ->map(fn (array $service): array => array_intersect_key($service, array_flip(['slug', 'icon', 'title', 'highlight', 'description', 'badge'])))
+            ->values()
+            ->all();
     }
 
     private function resolveLocale(?string $locale): string
