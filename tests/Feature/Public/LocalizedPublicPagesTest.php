@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\SiteCatalog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\get;
@@ -21,4 +22,27 @@ test('public home is available in default and prefixed locales', function () {
         ->assertOk()
         ->assertSee('"component":"public\\/Home"', false)
         ->assertSee('"locale":"en"', false);
+});
+
+it('shows the real number of delivered projects on home and about', function () {
+    get('/')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->where('metrics.0', ['label' => 'Projetos entregues', 'value' => '30+']));
+
+    get('/sobre')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('company.metrics.0.value', '30+')
+            ->where('company.story', fn (string $story) => str_contains($story, 'mais de 30 projetos')));
+});
+
+it('keeps portuguese accents in service and product copy', function () {
+    $services = collect(SiteCatalog::services('pt_BR'))->keyBy('slug');
+
+    expect($services['automacao-processos']['description'])->toStartWith('Aprovações automáticas')
+        ->and($services['ia-analise-preditiva']['title'])->toBe('IA para Análise Preditiva');
+
+    $agenda = collect(SiteCatalog::products('pt_BR'))->firstWhere('slug', 'agenda-clinic');
+
+    expect($agenda['tagline'])->toContain('gestão de clínicas');
 });
